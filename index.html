@@ -1,0 +1,3073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis of Algorithms | MSc Applied Math • Sem IV</title>
+    <meta name="description" content="Vibrant academic course portal, lecture notes, complexity lab, and topic simulators for Analysis of Algorithms (MSc Applied Mathematics, Semester 4).">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================================================================
+         * DESIGN TOKENS — VIVID COLORFUL ACADEMIC PALETTE
+         * ================================================================ */
+        :root {
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+            --bg-canvas: #f3f6ff;
+            --bg-surface: rgba(255, 255, 255, 0.92);
+            --bg-surface-solid: #ffffff;
+            --bg-surface-2: #f8faff;
+            --bg-glass: rgba(255, 255, 255, 0.78);
+
+            --sidebar-bg-1: #090d1f;
+            --sidebar-bg-2: #111638;
+            --sidebar-border: rgba(255, 255, 255, 0.09);
+            --sidebar-text: rgba(226, 232, 240, 0.8);
+
+            --text-head: #0f172a;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --text-faint: #94a3b8;
+
+            --accent: #4f46e5;
+            --accent-2: #06b6d4;
+            --accent-grad: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            --accent-soft: rgba(79, 70, 229, 0.1);
+            --accent-glow: rgba(79, 70, 229, 0.3);
+
+            --success: #059669;
+            --success-2: #14b8a6;
+            --success-soft: rgba(5, 150, 105, 0.12);
+            --warning: #d97706;
+            --warning-soft: rgba(217, 119, 6, 0.12);
+            --danger: #e11d48;
+            --danger-soft: rgba(225, 29, 72, 0.12);
+            --violet: #7c3aed;
+            --violet-soft: rgba(124, 58, 237, 0.12);
+
+            --border: rgba(15, 23, 42, 0.08);
+            --border-strong: rgba(15, 23, 42, 0.14);
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 14px 32px -10px rgba(79, 70, 229, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 24px 52px -12px rgba(15, 23, 42, 0.2);
+
+            --sidebar-width: 288px;
+            --topbar-height: 76px;
+        }
+
+        body.dark-mode {
+            --bg-canvas: #050816;
+            --bg-surface: rgba(14, 21, 42, 0.86);
+            --bg-surface-solid: #0e152a;
+            --bg-surface-2: rgba(22, 31, 58, 0.85);
+            --bg-glass: rgba(9, 13, 30, 0.78);
+
+            --sidebar-bg-1: #040611;
+            --sidebar-bg-2: #0d1230;
+            --sidebar-border: rgba(255, 255, 255, 0.08);
+
+            --text-head: #f8fafc;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+            --text-faint: #64748b;
+
+            --accent: #6366f1;
+            --accent-2: #22d3ee;
+            --accent-grad: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
+            --accent-soft: rgba(99, 102, 241, 0.18);
+            --accent-glow: rgba(99, 102, 241, 0.35);
+
+            --success: #10b981;
+            --success-2: #2dd4bf;
+            --success-soft: rgba(16, 185, 129, 0.18);
+            --warning: #f59e0b;
+            --warning-soft: rgba(245, 158, 11, 0.18);
+            --danger: #fb7185;
+            --danger-soft: rgba(251, 113, 133, 0.18);
+            --violet: #a78bfa;
+            --violet-soft: rgba(167, 139, 250, 0.18);
+
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.18);
+
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 16px 36px -10px rgba(0, 0, 0, 0.6);
+            --shadow-lg: 0 28px 56px -12px rgba(0, 0, 0, 0.78);
+        }
+
+        /* ================================================================
+         * KEYFRAME ANIMATIONS & AMBIENT AURORA CANVAS
+         * ================================================================ */
+        @keyframes auroraFloat1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, 30px) scale(1.1); }
+        }
+        @keyframes auroraFloat2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-40px, -35px) scale(1.12); }
+        }
+        @keyframes auroraFloat3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -25px) scale(1.08); }
+        }
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(18px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(220%); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+        }
+        @keyframes modalSpring {
+            from { opacity: 0; transform: scale(0.93) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes slideUpDock {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ================================================================
+         * BASE & SCROLLBAR
+         * ================================================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.24;
+        }
+        body.dark-mode .aurora-orb { opacity: 0.18; }
+        .orb-1 {
+            width: 460px; height: 460px;
+            top: -120px; left: 18%;
+            background: radial-gradient(circle, #6366f1, #06b6d4);
+            animation: auroraFloat1 16s ease-in-out infinite;
+        }
+        .orb-2 {
+            width: 420px; height: 420px;
+            bottom: -110px; right: 6%;
+            background: radial-gradient(circle, #ec4899, #8b5cf6);
+            animation: auroraFloat2 19s ease-in-out infinite;
+        }
+        .orb-3 {
+            width: 340px; height: 340px;
+            top: 42%; right: 28%;
+            background: radial-gradient(circle, #10b981, #3b82f6);
+            animation: auroraFloat3 22s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
+
+        button, input, select, textarea { font-family: inherit; }
+
+        /* ================================================================
+         * SIDEBAR NAVIGATION
+         * ================================================================ */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--sidebar-bg-1) 0%, var(--sidebar-bg-2) 100%);
+            color: var(--sidebar-text);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 200;
+            border-right: 1px solid var(--sidebar-border);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 8px 0 32px rgba(4, 6, 20, 0.25);
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.62);
+            backdrop-filter: blur(5px);
+            z-index: 190;
+        }
+        .sidebar-backdrop.active { display: block; }
+
+        .brand {
+            padding: 22px 20px 18px;
+            border-bottom: 1px solid var(--sidebar-border);
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.12) 0%, transparent 100%);
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #a5f3fc;
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.28), rgba(6, 182, 212, 0.25));
+            border: 1px solid rgba(103, 232, 249, 0.3);
+            padding: 3px 10px;
+            border-radius: 99px;
+            margin-bottom: 11px;
+        }
+
+        .brand-row { display: flex; align-items: center; gap: 12px; }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #6366f1, #ec4899, #06b6d4);
+            background-size: 200% 200%;
+            animation: gradientShift 6s ease infinite;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+            box-shadow: 0 10px 22px -6px rgba(99, 102, 241, 0.7);
+        }
+
+        .brand h1 { font-size: 1.03rem; font-weight: 800; color: #ffffff; line-height: 1.24; letter-spacing: -0.015em; }
+        .brand p { font-size: 0.76rem; color: rgba(203, 213, 225, 0.72); margin-top: 2px; }
+
+        .nav-scroll { flex: 1; overflow-y: auto; padding: 14px 12px; }
+        .nav-group-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            color: rgba(148, 163, 184, 0.62);
+            padding: 8px 12px 6px;
+            margin-top: 6px;
+        }
+
+        .nav-links { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+        .nav-item {
+            padding: 10px 12px;
+            border-radius: 11px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--sidebar-text);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .nav-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .nav-item-left span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.86; }
+        .nav-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 10px currentColor; }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #06b6d4 100%);
+            background-size: 160% 160%;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 10px 24px -8px rgba(99, 102, 241, 0.8);
+            transform: translateX(3px);
+        }
+
+        .nav-pill {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            flex-shrink: 0;
+        }
+        .nav-item.active .nav-pill { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+        .faculty-info {
+            padding: 15px 18px;
+            border-top: 1px solid var(--sidebar-border);
+            background: rgba(0, 0, 0, 0.25);
+            cursor: default;
+            user-select: none;
+            text-align: center;
+        }
+        .faculty-info p { font-size: 0.74rem; color: rgba(203, 213, 225, 0.64); line-height: 1.45; }
+
+        .updated-badge {
+            margin-top: 9px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #a5f3fc;
+            background: rgba(6, 182, 212, 0.14);
+            border: 1px solid rgba(34, 211, 238, 0.28);
+            padding: 4px 11px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .updated-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* ================================================================
+         * MAIN CONTENT & STICKY TOPBAR
+         * ================================================================ */
+        .main-wrapper {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            height: var(--topbar-height);
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .mobile-menu-btn {
+            display: none;
+            width: 40px; height: 40px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface-solid);
+            color: var(--text-head);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .page-heading { display: flex; flex-direction: column; min-width: 0; }
+        .breadcrumb {
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            font-weight: 700;
+            background: var(--accent-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .page-heading h2 {
+            font-size: 1.38rem;
+            font-weight: 800;
+            color: var(--text-head);
+            letter-spacing: -0.025em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-controls { display: flex; align-items: center; gap: 10px; }
+        .search-wrapper { position: relative; display: flex; align-items: center; }
+        .search-icon { position: absolute; left: 14px; width: 16px; height: 16px; color: var(--accent); pointer-events: none; }
+
+        .search-input {
+            width: 295px;
+            padding: 10px 44px 10px 40px;
+            border-radius: 99px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-head);
+            font-size: 0.87rem;
+            outline: none;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: var(--shadow-sm);
+        }
+        .search-input::placeholder { color: var(--text-faint); }
+        .search-input:focus {
+            width: 340px;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-md);
+        }
+
+        .kbd-hint {
+            position: absolute;
+            right: 12px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border);
+            padding: 2px 6px;
+            border-radius: 5px;
+            pointer-events: none;
+        }
+
+        .btn-icon {
+            width: 42px; height: 42px;
+            border-radius: 99px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-head);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            flex-shrink: 0;
+        }
+        .btn-icon:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px) rotate(12deg);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-icon svg { width: 18px; height: 18px; }
+
+        .main-content {
+            padding: 30px 36px 110px;
+            max-width: 1380px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ================================================================
+         * COLORFUL BENTO STATS
+         * ================================================================ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 34px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .anim-stagger {
+            opacity: 0;
+            animation: cardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: calc(var(--i, 0) * 55ms);
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            border-top: 3px solid transparent;
+        }
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 120px; height: 120px;
+            right: -35px; bottom: -45px;
+            border-radius: 50%;
+            opacity: 0.12;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .stat-card:hover::after { transform: scale(1.25); opacity: 0.2; }
+
+        .stat-emerald { border-top-color: #10b981; }
+        .stat-emerald::after { background: #10b981; }
+        .stat-azure { border-top-color: #3b82f6; }
+        .stat-azure::after { background: #06b6d4; }
+        .stat-violet { border-top-color: #8b5cf6; }
+        .stat-violet::after { background: #ec4899; }
+        .stat-amber { border-top-color: #f59e0b; }
+        .stat-amber::after { background: #f97316; }
+
+        .ring-wrap { position: relative; width: 66px; height: 66px; flex-shrink: 0; }
+        .ring-wrap svg { transform: rotate(-90deg); width: 66px; height: 66px; }
+        .ring-bg { fill: none; stroke: var(--border-strong); stroke-width: 6.5; }
+        .ring-fg {
+            fill: none;
+            stroke: url(#ringGradEmerald);
+            stroke-width: 6.5;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ring-val {
+            position: absolute; inset: 0;
+            display: grid; place-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-head);
+        }
+
+        .stat-icon-box {
+            width: 54px; height: 54px;
+            border-radius: 15px;
+            display: grid; place-items: center;
+            flex-shrink: 0;
+            color: #ffffff;
+            transition: transform 0.25s ease;
+        }
+        .stat-card:hover .stat-icon-box { transform: scale(1.08) rotate(-4deg); }
+        .grad-azure { background: linear-gradient(135deg, #3b82f6, #06b6d4); box-shadow: 0 8px 18px -4px rgba(59, 130, 246, 0.45); }
+        .grad-violet { background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 8px 18px -4px rgba(139, 92, 246, 0.45); }
+        .grad-amber { background: linear-gradient(135deg, #f59e0b, #f97316); box-shadow: 0 8px 18px -4px rgba(245, 158, 11, 0.45); }
+
+        .stat-info { min-width: 0; }
+        .stat-value { font-size: 1.62rem; font-weight: 800; color: var(--text-head); line-height: 1.15; letter-spacing: -0.025em; }
+        .stat-label { font-size: 0.79rem; font-weight: 700; color: var(--text-main); margin-top: 3px; }
+        .stat-sub { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-top: 3px; }
+
+        /* ================================================================
+         * SECTION HEADERS, PILLS & COLORFUL UNIT CARDS
+         * ================================================================ */
+        .section-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+        .section-title-group { display: flex; align-items: center; gap: 10px; }
+        .section-header { font-size: 1.15rem; font-weight: 800; color: var(--text-head); letter-spacing: -0.015em; }
+        .section-count {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--accent-grad);
+            padding: 3px 10px;
+            border-radius: 99px;
+        }
+        .filter-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .pill-btn {
+            padding: 8px 15px;
+            border-radius: 99px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pill-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+        .pill-btn.active {
+            background: var(--accent-grad);
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 6px 16px -4px var(--accent-glow);
+        }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Per-unit rich color themes */
+        .theme-0 { --u-a: #3b82f6; --u-b: #06b6d4; --u-soft: rgba(59, 130, 246, 0.13); --u-glow: rgba(6, 182, 212, 0.24); }
+        .theme-1 { --u-a: #10b981; --u-b: #14b8a6; --u-soft: rgba(16, 185, 129, 0.13); --u-glow: rgba(20, 184, 166, 0.24); }
+        .theme-2 { --u-a: #8b5cf6; --u-b: #d946ef; --u-soft: rgba(139, 92, 246, 0.13); --u-glow: rgba(217, 70, 239, 0.24); }
+        .theme-3 { --u-a: #f59e0b; --u-b: #f97316; --u-soft: rgba(245, 158, 11, 0.14); --u-glow: rgba(249, 115, 22, 0.24); }
+        .theme-4 { --u-a: #f43f5e; --u-b: #ec4899; --u-soft: rgba(244, 63, 94, 0.13); --u-glow: rgba(236, 72, 153, 0.24); }
+
+        .unit-card {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--u-a, var(--accent));
+        }
+        .unit-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, var(--u-soft, var(--accent-soft)), transparent 62%);
+            opacity: 0.7;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+        .unit-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 38px -12px var(--u-glow, var(--accent-glow));
+            border-color: var(--u-a, var(--accent));
+        }
+        .unit-card:hover::before { opacity: 1; }
+
+        .unit-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; position: relative; z-index: 1; }
+        .unit-chip {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--u-a, var(--accent)), var(--u-b, var(--accent-2)));
+            padding: 4px 11px;
+            border-radius: 99px;
+            box-shadow: 0 4px 12px -3px var(--u-glow, var(--accent-glow));
+        }
+        .unit-notes-count { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; color: var(--text-muted); }
+        .unit-card h3 { font-size: 1.14rem; font-weight: 800; color: var(--text-head); margin-bottom: 6px; letter-spacing: -0.015em; position: relative; z-index: 1; }
+        .unit-desc { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 16px; position: relative; z-index: 1; }
+
+        .topic-preview-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; position: relative; z-index: 1; }
+        .mini-chip {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border);
+            padding: 3px 9px;
+            border-radius: 7px;
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .progress-bar-bg {
+            height: 9px;
+            border-radius: 99px;
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-top: auto;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--u-a, var(--accent)), var(--u-b, var(--accent-2)));
+            transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-bar-fill::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: shimmerSweep 2.4s infinite;
+        }
+
+        .unit-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); position: relative; z-index: 1; }
+
+        /* Simulator Cards */
+        .sim-card { cursor: pointer; display: flex; flex-direction: column; border-left: 5px solid var(--accent); position: relative; overflow: hidden; }
+        .sim-card.accent-green { border-left-color: #10b981; }
+        .sim-card.accent-violet { border-left-color: #8b5cf6; }
+        .sim-card.accent-amber { border-left-color: #f59e0b; }
+        .sim-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+
+        .sim-badges { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .sim-cat {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--bg-surface-2);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+        .sim-complexity {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--accent-grad);
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+        .sim-card h3 { font-size: 1.08rem; font-weight: 800; color: var(--text-head); margin-bottom: 6px; }
+        .sim-card p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px; }
+        .sim-topic-tag {
+            display: inline-flex; align-items: center; gap: 5px;
+            font-size: 0.74rem; font-weight: 700;
+            color: var(--success); background: var(--success-soft);
+            padding: 3px 9px; border-radius: 6px;
+            margin-bottom: 14px; align-self: flex-start;
+        }
+        .sim-footer {
+            margin-top: auto; padding-top: 13px; border-top: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 0.84rem; font-weight: 800; color: var(--accent);
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            border: 2px dashed var(--border-strong);
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            margin-bottom: 30px;
+        }
+        .empty-state-icon {
+            width: 58px; height: 58px;
+            border-radius: 17px;
+            background: var(--accent-grad);
+            color: #ffffff;
+            display: grid; place-items: center;
+            margin: 0 auto 14px;
+            box-shadow: 0 10px 24px -6px var(--accent-glow);
+        }
+        .empty-state h3 { font-size: 1.15rem; color: var(--text-head); font-weight: 800; margin-bottom: 6px; }
+        .empty-state p { font-size: 0.9rem; color: var(--text-muted); max-width: 520px; margin: 0 auto 18px; }
+
+        /* ================================================================
+         * TOPIC LIST & DUAL NOTES ACTIONS (VIEW + DOWNLOAD)
+         * ================================================================ */
+        .unit-header-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-top: 4px solid var(--u-a, var(--accent));
+        }
+        .back-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 99px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-head);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-back:hover {
+            background: var(--accent-grad);
+            border-color: transparent;
+            color: #ffffff;
+            transform: translateX(-4px);
+            box-shadow: 0 8px 20px -6px var(--accent-glow);
+        }
+
+        .topic-list { list-style: none; }
+        .topic-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 10px;
+            border-bottom: 1px solid var(--border);
+            border-radius: 12px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .topic-item:hover { background: var(--bg-surface-2); transform: translateX(3px); }
+        .topic-item:last-child { border-bottom: none; }
+
+        .topic-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+        .topic-index { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--text-faint); width: 26px; flex-shrink: 0; }
+
+        .check-container { display: inline-flex; align-items: center; position: relative; width: 23px; height: 23px; flex-shrink: 0; cursor: pointer; user-select: none; }
+        .check-container.locked { cursor: default; }
+        .check-container input { position: absolute; opacity: 0; width: 0; height: 0; }
+        .checkmark {
+            width: 23px; height: 23px;
+            border-radius: 7px;
+            border: 2px solid var(--border-strong);
+            background: var(--bg-surface-2);
+            display: grid; place-items: center;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .check-container:not(.locked):hover .checkmark { border-color: var(--accent); transform: scale(1.08); }
+        .check-container input:checked ~ .checkmark {
+            background: linear-gradient(135deg, #10b981, #06b6d4);
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+        }
+        .checkmark::after {
+            content: "";
+            display: none;
+            width: 5px; height: 10px;
+            border: solid #ffffff;
+            border-width: 0 2.3px 2.3px 0;
+            transform: rotate(45deg) translate(-1px, -1px);
+        }
+        .check-container input:checked ~ .checkmark::after { display: block; }
+
+        .topic-info { min-width: 0; }
+        .topic-text { font-size: 0.99rem; font-weight: 700; color: var(--text-head); display: block; }
+        .topic-text.completed { color: var(--success); }
+        .topic-sub { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+
+        .status-tag { font-family: var(--font-mono); font-size: 0.68rem; padding: 2px 8px; border-radius: 6px; font-weight: 700; }
+        .status-tag.taught { background: var(--success-soft); color: var(--success); }
+        .status-tag.pending { background: var(--bg-surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+        .topic-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+
+        /* Dual Notes Buttons: View Notes + Download Notes */
+        .btn-notes-view {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 99px;
+            border: none;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.79rem;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-notes-view:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 22px -4px rgba(6, 182, 212, 0.55); }
+
+        .btn-notes-dl {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 99px;
+            border: 1.5px solid var(--success);
+            background: var(--success-soft);
+            color: var(--success);
+            text-decoration: none;
+            font-size: 0.79rem;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-notes-dl:hover {
+            background: linear-gradient(135deg, #059669, #14b8a6);
+            border-color: transparent;
+            color: #ffffff;
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.45);
+        }
+
+        .notes-pending-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 99px;
+            border: 1px dashed var(--border-strong);
+            color: var(--text-faint);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .btn-sim-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 99px;
+            border: 1.5px solid #8b5cf6;
+            background: var(--violet-soft);
+            color: var(--violet);
+            font-size: 0.79rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-sim-pill:hover {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-color: transparent;
+            color: #ffffff;
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 18px -4px rgba(139, 92, 246, 0.45);
+        }
+
+        .btn-mini-admin {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface-solid);
+            color: var(--text-main);
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-mini-admin:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-mini-admin.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+        /* ================================================================
+         * COMPLEXITY LAB & SANDBOX
+         * ================================================================ */
+        .playground-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; margin-bottom: 28px; }
+        .viz-stage {
+            height: 240px;
+            background: var(--bg-surface-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 14px 10px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 6px;
+            margin: 16px 0;
+        }
+        .viz-bar-col { flex: 1; max-width: 38px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
+        .viz-bar { width: 100%; border-radius: 7px 7px 2px 2px; background: linear-gradient(180deg, #6366f1, #06b6d4); transition: height 0.18s ease; }
+        .viz-bar.comparing { background: linear-gradient(180deg, #fbbf24, #f97316); }
+        .viz-bar.swapping { background: linear-gradient(180deg, #fb7185, #e11d48); }
+        .viz-bar.sorted { background: linear-gradient(180deg, #34d399, #059669); }
+        .viz-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+
+        .viz-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+        .control-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .select-clean {
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-surface-2);
+            color: var(--text-head);
+            font-size: 0.84rem;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .btn-solid {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent-grad);
+            color: #ffffff;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 16px -4px var(--accent-glow);
+            transition: all 0.2s ease;
+        }
+        .btn-solid:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .btn-solid:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .btn-solid.success { background: linear-gradient(135deg, #059669, #14b8a6); box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.45); }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-head);
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+        .viz-metrics { display: flex; gap: 16px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; flex-wrap: wrap; }
+        .viz-metrics strong { color: var(--text-head); }
+
+        .growth-row { display: grid; grid-template-columns: 95px 1fr 90px; align-items: center; gap: 12px; margin-bottom: 11px; }
+        .growth-fn { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--text-head); }
+        .growth-track { height: 10px; border-radius: 99px; background: var(--bg-surface-2); border: 1px solid var(--border); overflow: hidden; }
+        .growth-fill { height: 100%; border-radius: 99px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+        .growth-ops { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); text-align: right; }
+
+        .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+        table.ref-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+        table.ref-table th {
+            background: var(--bg-surface-2);
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        table.ref-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-main); }
+        table.ref-table tr:last-child td { border-bottom: none; }
+
+        .mono-badge {
+            font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+            padding: 2px 8px; border-radius: 6px;
+            background: var(--bg-surface-2); border: 1px solid var(--border);
+            color: var(--text-head); display: inline-block;
+        }
+        .mono-badge.good { color: var(--success); background: var(--success-soft); border-color: transparent; }
+        .mono-badge.warn { color: var(--warning); background: var(--warning-soft); border-color: transparent; }
+        .mono-badge.bad { color: var(--danger); background: var(--danger-soft); border-color: transparent; }
+
+        /* ================================================================
+         * SECRET ADMIN BAR, FACULTY STUDIO & MODALS
+         * ================================================================ */
+        .admin-dock {
+            display: none;
+            position: fixed;
+            bottom: 20px; right: 22px;
+            background: var(--bg-surface-solid);
+            color: var(--text-main);
+            border: 2px solid var(--accent);
+            border-radius: 18px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow-lg);
+            z-index: 900;
+            width: 364px;
+            animation: slideUpDock 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .admin-dock.visible { display: block; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 800; color: var(--text-head); font-size: 0.96rem; }
+        .admin-dock-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.74);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+            padding: 16px;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-overlay.active .modal-box { animation: modalSpring 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        .modal-box {
+            background: var(--bg-surface-solid);
+            border: 1px solid var(--border-strong);
+            padding: 26px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-box.studio-box { max-width: 890px; text-align: left; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .modal-box.sim-viewer-box { max-width: 1120px; height: 86vh; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+
+        .studio-head {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            background: var(--bg-surface-2);
+            flex-shrink: 0;
+        }
+        .studio-tabs {
+            display: flex; gap: 6px; padding: 10px 24px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-surface-solid);
+            overflow-x: auto;
+            flex-shrink: 0;
+        }
+        .studio-tab {
+            padding: 10px 16px;
+            background: transparent;
+            border: none;
+            border-bottom: 2.5px solid transparent;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.18s ease;
+        }
+        .studio-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+        .studio-body { padding: 22px 24px; overflow-y: auto; flex: 1; min-height: 0; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+        .form-field { display: flex; flex-direction: column; gap: 6px; }
+        .form-field.full { grid-column: 1 / -1; }
+        .form-label { font-size: 0.78rem; font-weight: 700; color: var(--text-head); }
+
+        .field-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface-2);
+            color: var(--text-head);
+            font-size: 0.88rem;
+            outline: none;
+        }
+        .field-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+        .dropzone {
+            border: 2px dashed var(--border-strong);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            background: var(--bg-surface-2);
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+
+        .studio-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+        .studio-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 11px 14px; border-radius: 11px;
+            border: 1px solid var(--border); background: var(--bg-surface-2);
+        }
+        .studio-row-info { min-width: 0; flex: 1; }
+        .studio-row-title { font-size: 0.88rem; font-weight: 700; color: var(--text-head); }
+        .studio-row-meta { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .sim-iframe { width: 100%; flex: 1; border: none; background: #ffffff; }
+
+        .modal-title { color: var(--text-head); font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; text-align: center; }
+        .modal-sub { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 18px; text-align: center; }
+        .modal-input {
+            width: 100%; padding: 12px 14px; margin-bottom: 18px;
+            border: 1.5px solid var(--border-strong); border-radius: 10px;
+            background: var(--bg-surface-2); color: var(--text-head);
+            font-size: 0.95rem; text-align: center; outline: none;
+        }
+        .modal-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+        .modal-btns { display: flex; gap: 10px; justify-content: center; }
+        .btn-modal { flex: 1; padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+        .btn-primary { background: var(--accent-grad); color: #ffffff; }
+        .btn-secondary { background: var(--bg-surface-2); color: var(--text-main); border: 1px solid var(--border); }
+
+        .toast {
+            position: fixed;
+            top: 20px; left: 50%;
+            transform: translateX(-50%) translateY(-120px);
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 11px 22px;
+            border-radius: 99px;
+            box-shadow: var(--shadow-lg);
+            z-index: 3000;
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; align-items: center; gap: 9px;
+            font-size: 0.87rem; font-weight: 600;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* ================================================================
+         * RESPONSIVE DESIGN
+         * ================================================================ */
+        @media (max-width: 1120px) {
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .playground-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 820px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-wrapper { margin-left: 0; width: 100%; }
+            .mobile-menu-btn { display: inline-flex; }
+            .topbar { padding: 10px 16px; height: auto; min-height: 68px; flex-wrap: wrap; }
+            .header-controls { width: 100%; }
+            .search-wrapper { flex: 1; }
+            .search-input, .search-input:focus { width: 100%; padding-right: 16px; }
+            .kbd-hint { display: none; }
+            .main-content { padding: 20px 16px 100px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .topic-item { flex-direction: column; align-items: flex-start; }
+            .topic-actions { width: 100%; justify-content: flex-start; }
+            .admin-dock { width: calc(100% - 24px); right: 12px; bottom: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Aurora Canvas -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+    </div>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+    <!-- Secret Floating Faculty Admin Dock -->
+    <div id="adminDock" class="admin-dock" role="dialog" aria-label="Faculty Admin Dock">
+        <div class="admin-header">
+            <span>🎓 Faculty Admin Active</span>
+            <button onclick="toggleAdminMode()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.1rem;" title="Exit Admin Mode">✕</button>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">
+            Add/edit topics, attach Google Drive Notes links, upload <code>.html</code> simulators, and export your updated site for GitHub.
+        </p>
+        <div class="admin-dock-actions">
+            <button class="btn-solid" style="justify-content:center;" onclick="openFacultyStudio('topics')">⚙ Faculty Studio</button>
+            <button class="btn-solid success" style="justify-content:center;" onclick="downloadUpdatedHtml()">⬇ Export Site</button>
+            <button class="btn-outline" style="justify-content:center;" onclick="openFacultyStudio('simulators')">+ Simulator</button>
+            <button class="btn-outline" style="justify-content:center;" onclick="copyConfigCode()">📋 Copy Config</button>
+        </div>
+    </div>
+
+    <!-- Faculty Password Modal -->
+    <div id="loginModal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+        <div class="modal-box">
+            <div class="modal-title">Faculty Studio Access</div>
+            <div class="modal-sub">Enter faculty password to manage topics, Notes links, and simulators.</div>
+            <input type="password" id="adminPassword" class="modal-input" placeholder="Enter Password" autocomplete="off">
+            <div class="modal-btns">
+                <button class="btn-modal btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-modal btn-primary" onclick="submitLogin()">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Faculty Studio Modal -->
+    <div id="studioModal" class="modal-overlay" onclick="if(event.target===this) closeFacultyStudio()">
+        <div class="modal-box studio-box">
+            <div class="studio-head">
+                <div>
+                    <div style="font-size:1.08rem;font-weight:800;color:var(--text-head);">🎓 Faculty Course Studio</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">Manage syllabus topics, Google Drive Notes (View &amp; Download), uploaded .html simulators &amp; GitHub export</div>
+                </div>
+                <button class="btn-outline" onclick="closeFacultyStudio()">Close ✕</button>
+            </div>
+            <div class="studio-tabs">
+                <button class="studio-tab active" id="tabBtn-topics" onclick="switchStudioTab('topics')">Topics &amp; Notes</button>
+                <button class="studio-tab" id="tabBtn-simulators" onclick="switchStudioTab('simulators')">Upload Simulator (.html)</button>
+                <button class="studio-tab" id="tabBtn-settings" onclick="switchStudioTab('settings')">Portal Settings &amp; Export</button>
+            </div>
+            <div class="studio-body" id="studioBody"></div>
+        </div>
+    </div>
+
+    <!-- Quick Edit Topic Modal -->
+    <div id="topicEditModal" class="modal-overlay" onclick="if(event.target===this) closeTopicEditModal()">
+        <div class="modal-box" style="max-width:500px;text-align:left;">
+            <div class="modal-title" style="text-align:left;font-size:1.12rem;" id="topicEditHeading">Edit Topic</div>
+            <div class="modal-sub" style="text-align:left;margin-bottom:14px;">Paste a Google Drive link or direct PDF URL. Both <strong>View Notes</strong> and <strong>Download</strong> buttons are generated automatically.</div>
+            <div class="form-field" style="margin-bottom:12px;">
+                <label class="form-label" for="editTopicName">Topic Title</label>
+                <input type="text" id="editTopicName" class="field-input" placeholder="e.g., Merge Sort">
+            </div>
+            <div class="form-field" style="margin-bottom:12px;">
+                <label class="form-label" for="editTopicUnit">Course Unit</label>
+                <select id="editTopicUnit" class="field-input"></select>
+            </div>
+            <div class="form-field" style="margin-bottom:12px;">
+                <label class="form-label" for="editTopicNotes">Notes Link (Google Drive share link / PDF URL)</label>
+                <input type="url" id="editTopicNotes" class="field-input" placeholder="https://drive.google.com/file/d/.../view">
+            </div>
+            <div class="form-field" style="margin-bottom:12px;">
+                <label class="form-label" for="editTopicDownload">Custom Download Link (Optional — auto-detected for Drive)</label>
+                <input type="url" id="editTopicDownload" class="field-input" placeholder="Leave blank to auto-generate from Notes link">
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:700;color:var(--text-head);margin-bottom:18px;cursor:pointer;">
+                <input type="checkbox" id="editTopicTaught" style="width:16px;height:16px;accent-color:var(--success);">
+                Mark as Taught in Class
+            </label>
+            <div class="modal-btns">
+                <button class="btn-modal btn-secondary" onclick="closeTopicEditModal()">Cancel</button>
+                <button class="btn-modal btn-primary" onclick="saveTopicEditModal()">Save Topic</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Built-in Simulator Viewer Modal -->
+    <div id="simViewerModal" class="modal-overlay" onclick="if(event.target===this) closeSimViewer()">
+        <div class="modal-box sim-viewer-box">
+            <div class="studio-head">
+                <div>
+                    <div id="simViewerTitle" style="font-size:1.02rem;font-weight:800;color:var(--text-head);">Simulator</div>
+                    <div id="simViewerMeta" style="font-size:0.76rem;color:var(--text-muted);">Interactive Topic Visualization</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button class="btn-outline" onclick="openCurrentSimInNewTab()">↗ Open in New Tab</button>
+                    <button class="btn-outline" onclick="closeSimViewer()">Close ✕</button>
+                </div>
+            </div>
+            <iframe id="simViewerFrame" class="sim-iframe" sandbox="allow-scripts allow-forms allow-same-origin allow-modals"></iframe>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <svg style="width:18px;height:18px;color:#34d399;flex-shrink:0;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"></path></svg>
+        <span id="toastMsg">Saved!</span>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Course Navigation">
+        <div class="brand">
+            <div class="brand-badge" id="brandBadge">MSc Applied Math • Sem IV</div>
+            <div class="brand-row">
+                <div class="brand-logo">O(n)</div>
+                <div>
+                    <h1 id="brandTitle">Analysis of Algorithms</h1>
+                    <p id="brandSubtitle">Academic Portal &amp; Lab</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-scroll">
+            <div class="nav-group-label">Overview &amp; Tools</div>
+            <ul class="nav-links" id="navMain"></ul>
+
+            <div class="nav-group-label" style="margin-top: 14px;">Course Syllabus</div>
+            <ul class="nav-links" id="navUnits"></ul>
+        </div>
+
+        <!-- Hidden Trigger: Click 3 times (or Ctrl+Shift+A) to unlock Secret Admin Panel -->
+        <div class="faculty-info" id="footerTrigger" onclick="handleAdminTrigger()" title="Department of Applied Mathematics">
+            <p id="footerDept">Department of Applied Mathematics</p>
+            <p id="footerSem">MSc Semester 4 • Course Portal</p>
+            <div class="updated-badge">
+                <span class="updated-dot"></span>
+                <span id="footerUpdated">Updated: Ready for Sem IV</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Open Navigation Menu">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="page-heading" id="pageTitle">
+                    <span class="breadcrumb">Course Portal</span>
+                    <h2>Dashboard</h2>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <div class="search-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search topics, notes, simulators..." oninput="handleSearch()" aria-label="Search topics, notes, and simulators">
+                    <span class="kbd-hint">/</span>
+                </div>
+                <button class="btn-icon" onclick="toggleDarkMode()" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+                    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content" id="contentArea"></main>
+    </div>
+
+    <script>
+        /* =================================================================
+         * PUBLISHED COURSE CONFIGURATION (Managed by Secret Faculty Studio)
+         * Click sidebar footer 3 times (or Ctrl+Shift+A) to unlock.
+         * Default password: "admin"
+         * ================================================================= */
+        /*__CONFIG_START__*/
+        const COURSE_CONFIG = {
+            "meta": {
+                "courseTitle": "Analysis of Algorithms",
+                "subtitle": "Academic Portal & Lab",
+                "badge": "MSc Applied Math • Sem IV",
+                "department": "Department of Applied Mathematics",
+                "semester": "MSc Semester 4 • Course Portal",
+                "lastUpdated": "Ready for Sem IV",
+                "adminPassword": "admin"
+            },
+            "officialProgress": [],
+            "syllabusData": [
+                {
+                    "id": "unit1",
+                    "code": "UNIT 01",
+                    "title": "Unit 1: Introduction",
+                    "desc": "Complexity Analysis & Mathematical Preliminaries",
+                    "topics": [
+                        { "id": "u1-1", "name": "Introduction to Algorithms", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u1-2", "name": "Design and Analysis Issues", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u1-3", "name": "Types of Algorithms", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u1-4", "name": "Performance Issues", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u1-5", "name": "Time Complexity", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u1-6", "name": "Space Complexity", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u1-7", "name": "Asymptotic Analysis", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u1-8", "name": "Mathematical Preliminaries: Growth Rates", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u1-9", "name": "Recurrence Relations", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u1-10", "name": "Methods for Solving Recurrences", "notesUrl": "", "downloadUrl": "" }
+                    ]
+                },
+                {
+                    "id": "unit2",
+                    "code": "UNIT 02",
+                    "title": "Unit 2: Sorting & Searching",
+                    "desc": "Comparison, Linear-Time & Search Techniques",
+                    "topics": [
+                        { "id": "u2-1", "name": "Selection Sort", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-2", "name": "Bubble Sort", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-3", "name": "Insertion Sort", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-4", "name": "Heap Sort", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-5", "name": "Merge Sort", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-6", "name": "Quick Sort", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-7", "name": "Radix Sort", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-8", "name": "Bucket Sort", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-9", "name": "Linear Search", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-10", "name": "Binary Search", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u2-11", "name": "Min/Max Search", "notesUrl": "", "downloadUrl": "" }
+                    ]
+                },
+                {
+                    "id": "unit3",
+                    "code": "UNIT 03",
+                    "title": "Unit 3: Design Techniques",
+                    "desc": "Algorithmic Paradigms & Classical Problems",
+                    "topics": [
+                        { "id": "u3-1", "name": "Divide-and-Conquer", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-2", "name": "Greedy Method", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-3", "name": "Dynamic Programming", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-4", "name": "Backtracking", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-5", "name": "Branch-and-Bound", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-6", "name": "Knapsack Problem", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-7", "name": "Optimal Storage on Tapes", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-8", "name": "Shortest Path Algorithms", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-9", "name": "Minimum Cost Spanning Trees", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-10", "name": "Queens Problem", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u3-11", "name": "Travelling Salesperson (Design)", "notesUrl": "", "downloadUrl": "" }
+                    ]
+                },
+                {
+                    "id": "unit4",
+                    "code": "UNIT 04",
+                    "title": "Unit 4: Matrix & Polynomial",
+                    "desc": "Algebraic Computations & String Matching",
+                    "topics": [
+                        { "id": "u4-1", "name": "Boolean Matrix Multiplication", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u4-2", "name": "Strassen’s Matrix Multiplication", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u4-3", "name": "Matrix Chain Multiplication", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u4-4", "name": "Solving Linear Equations", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u4-5", "name": "Computation of Polynomials", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u4-6", "name": "Horner’s Method", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u4-7", "name": "String Matching Algorithms", "notesUrl": "", "downloadUrl": "" }
+                    ]
+                },
+                {
+                    "id": "unit5",
+                    "code": "UNIT 05",
+                    "title": "Unit 5: Non-Deterministic",
+                    "desc": "Complexity Classes (P, NP, NP-Complete)",
+                    "topics": [
+                        { "id": "u5-1", "name": "Concept of Non-Deterministic Algorithms", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u5-2", "name": "Complexity Classes: P, NP", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u5-3", "name": "NP-Complete & NP-Hard", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u5-4", "name": "Reducibility", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u5-5", "name": "Decision vs Optimization Problems", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u5-6", "name": "Hamiltonian Cycle", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u5-7", "name": "TSP (NP Problem)", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u5-8", "name": "Satisfiability Problem", "notesUrl": "", "downloadUrl": "" },
+                        { "id": "u5-9", "name": "Clique Problem", "notesUrl": "", "downloadUrl": "" }
+                    ]
+                }
+            ],
+            "simulatorData": []
+        };
+        /*__CONFIG_END__*/
+
+        /* =================================================================
+         * STATE & DRAFT PERSISTENCE
+         * ================================================================= */
+        const DRAFT_KEY = 'aoa_faculty_draft_v3';
+        const UNIT_DOT_COLORS = ['#3b82f6', '#10b981', '#a855f7', '#f59e0b', '#f43f5e'];
+        let baseHtmlTemplate = '';
+
+        function cloneConfig(cfg) { return JSON.parse(JSON.stringify(cfg)); }
+
+        let activeConfig = (() => {
+            try {
+                const draft = localStorage.getItem(DRAFT_KEY);
+                if (draft) return JSON.parse(draft);
+            } catch (_) {}
+            return cloneConfig(COURSE_CONFIG);
+        })();
+
+        let isAdmin = false;
+        let adminTriggerCount = 0;
+        let currentView = 'dashboard';
+        let activeSimCategory = 'All';
+        let activeUnitFilter = 'all';
+        let currentStudioTab = 'topics';
+        let studioSelectedUnitId = activeConfig.syllabusData[0]?.id || 'unit1';
+        let editingTopicCtx = null;
+        let pendingUploadedHtml = '';
+        let pendingUploadedFilename = '';
+        let activeViewerSim = null;
+
+        let vizArray = [];
+        let vizRunning = false;
+        let vizAbort = false;
+        let vizComparisons = 0;
+        let vizSwaps = 0;
+
+        function persistFacultyDraft() {
+            try {
+                localStorage.setItem(DRAFT_KEY, JSON.stringify(activeConfig));
+            } catch (_) {
+                showToast('Storage warning: simulator file is large; export index.html to save.');
+            }
+        }
+
+        function clearFacultyDraft() {
+            localStorage.removeItem(DRAFT_KEY);
+            activeConfig = cloneConfig(COURSE_CONFIG);
+            applyCourseMeta();
+            renderSidebar();
+            refreshCurrentView();
+            if (document.getElementById('studioModal').classList.contains('active')) renderStudioBody();
+            showToast('Reverted to published GitHub configuration');
+        }
+
+        /* =================================================================
+         * GOOGLE DRIVE & PDF NOTES LINK RESOLVER (VIEW + DOWNLOAD)
+         * ================================================================= */
+        function resolveNotesLinks(notesUrl, customDownloadUrl) {
+            const raw = (notesUrl || '').trim();
+            if (!raw || raw === '#') return { hasNotes: false, viewUrl: '#', downloadUrl: '#', isDirectFile: false };
+
+            let viewUrl = raw;
+            let autoDownloadUrl = raw;
+            let isDirectFile = true;
+
+            // Google Drive File URL patterns: /file/d/<ID>/..., ?id=<ID>
+            const driveFileMatch = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+                                   raw.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
+            if (driveFileMatch) {
+                const fileId = driveFileMatch[1];
+                viewUrl = `https://drive.google.com/file/d/${fileId}/view`;
+                autoDownloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+                isDirectFile = false;
+            } else {
+                // Google Docs / Slides / Sheets export as PDF
+                const gdocMatch = raw.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([a-zA-Z0-9_-]+)/i);
+                if (gdocMatch) {
+                    const kind = gdocMatch[1].toLowerCase();
+                    const docId = gdocMatch[2];
+                    viewUrl = raw;
+                    autoDownloadUrl = `https://docs.google.com/${kind}/d/${docId}/export?format=pdf`;
+                    isDirectFile = false;
+                }
+            }
+
+            const finalDownload = (customDownloadUrl || '').trim() || autoDownloadUrl;
+            return {
+                hasNotes: true,
+                viewUrl,
+                downloadUrl: finalDownload,
+                isDirectFile: !(customDownloadUrl || '').trim() && isDirectFile
+            };
+        }
+
+        /* =================================================================
+         * HELPERS
+         * ================================================================= */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getTopicById(topicId) {
+            for (const unit of activeConfig.syllabusData) {
+                const topic = unit.topics.find(t => t.id === topicId);
+                if (topic) return { unit, topic };
+            }
+            return null;
+        }
+
+        function getSimulatorsForTopic(topicId) {
+            return activeConfig.simulatorData.filter(s => s.topicId === topicId);
+        }
+
+        function getProgressStats() {
+            let total = 0, completed = 0, notesReady = 0;
+            activeConfig.syllabusData.forEach(u => {
+                u.topics.forEach(t => {
+                    total++;
+                    if (activeConfig.officialProgress.includes(t.id)) completed++;
+                    if (t.notesUrl && t.notesUrl.trim() && t.notesUrl !== '#') notesReady++;
+                });
+            });
+            return {
+                total,
+                completed,
+                notesReady,
+                percentage: total ? Math.round((completed / total) * 100) : 0
+            };
+        }
+
+        function calculateUnitProgress(unitId) {
+            const unit = activeConfig.syllabusData.find(u => u.id === unitId);
+            if (!unit || !unit.topics.length) return 0;
+            const done = unit.topics.filter(t => activeConfig.officialProgress.includes(t.id)).length;
+            return Math.round((done / unit.topics.length) * 100);
+        }
+
+        function applyCourseMeta() {
+            const m = activeConfig.meta;
+            document.title = `${m.courseTitle} | ${m.badge}`;
+            document.getElementById('brandBadge').textContent = m.badge;
+            document.getElementById('brandTitle').textContent = m.courseTitle;
+            document.getElementById('brandSubtitle').textContent = m.subtitle;
+            document.getElementById('footerDept').textContent = m.department;
+            document.getElementById('footerSem').textContent = m.semester;
+            document.getElementById('footerUpdated').textContent = `Updated: ${m.lastUpdated}`;
+        }
+
+        /* =================================================================
+         * SECRET ADMIN ACCESS & FACULTY DOCK
+         * ================================================================= */
+        function handleAdminTrigger() {
+            if (isAdmin) { openFacultyStudio('topics'); return; }
+            adminTriggerCount++;
+            clearTimeout(window._adminTapReset);
+            window._adminTapReset = setTimeout(() => { adminTriggerCount = 0; }, 1800);
+            if (adminTriggerCount >= 3) { adminTriggerCount = 0; openLoginModal(); }
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            setTimeout(() => document.getElementById('adminPassword').focus(), 80);
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function submitLogin() {
+            const input = document.getElementById('adminPassword');
+            const expected = activeConfig.meta.adminPassword || 'admin';
+            if (input.value === expected) {
+                closeModal();
+                toggleAdminMode(true);
+                showToast('Secret Faculty Studio unlocked');
+            } else {
+                input.value = '';
+                input.placeholder = 'Incorrect password';
+                input.style.borderColor = 'var(--danger)';
+                setTimeout(() => {
+                    input.placeholder = 'Enter Password';
+                    input.style.borderColor = 'var(--border-strong)';
+                }, 1400);
+            }
+        }
+
+        document.getElementById('adminPassword').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitLogin();
+            if (e.key === 'Escape') closeModal();
+        });
+
+        function toggleAdminMode(force) {
+            isAdmin = typeof force === 'boolean' ? force : !isAdmin;
+            document.getElementById('adminDock').classList.toggle('visible', isAdmin);
+            refreshCurrentView();
+        }
+
+        function toggleTopicTaught(topicId) {
+            if (!isAdmin) return;
+            if (activeConfig.officialProgress.includes(topicId)) {
+                activeConfig.officialProgress = activeConfig.officialProgress.filter(id => id !== topicId);
+            } else {
+                activeConfig.officialProgress.push(topicId);
+            }
+            persistFacultyDraft();
+            renderSidebar();
+            refreshCurrentView();
+        }
+
+        /* =================================================================
+         * FACULTY STUDIO
+         * ================================================================= */
+        function openFacultyStudio(tab = 'topics') {
+            if (!isAdmin) return;
+            currentStudioTab = tab;
+            if (!activeConfig.syllabusData.some(u => u.id === studioSelectedUnitId)) {
+                studioSelectedUnitId = activeConfig.syllabusData[0]?.id || '';
+            }
+            document.getElementById('studioModal').classList.add('active');
+            switchStudioTab(tab);
+        }
+
+        function closeFacultyStudio() { document.getElementById('studioModal').classList.remove('active'); }
+
+        function switchStudioTab(tab) {
+            currentStudioTab = tab;
+            ['topics', 'simulators', 'settings'].forEach(t => {
+                document.getElementById(`tabBtn-${t}`).classList.toggle('active', t === tab);
+            });
+            renderStudioBody();
+        }
+
+        function renderStudioBody() {
+            const body = document.getElementById('studioBody');
+            if (currentStudioTab === 'topics') {
+                const unit = activeConfig.syllabusData.find(u => u.id === studioSelectedUnitId) || activeConfig.syllabusData[0];
+                const unitOptions = activeConfig.syllabusData.map(u => `<option value="${u.id}" ${unit && u.id === unit.id ? 'selected' : ''}>${escapeHtml(u.title)} (${u.topics.length})</option>`).join('');
+
+                body.innerHTML = `
+                    <div class="section-row" style="margin-bottom:14px;">
+                        <div class="control-group">
+                            <label class="form-label" for="studioUnitSelect">Manage Unit:</label>
+                            <select id="studioUnitSelect" class="select-clean" onchange="studioSelectedUnitId=this.value; renderStudioBody();">${unitOptions}</select>
+                            <button class="btn-outline" onclick="addUnitPrompt()">+ New Unit</button>
+                            ${unit ? `<button class="btn-outline" onclick="renameUnitPrompt('${unit.id}')">✎ Rename Unit</button>` : ''}
+                        </div>
+                        ${unit ? `
+                        <div class="control-group">
+                            <button class="btn-outline" onclick="markUnitTaught('${unit.id}', true)">✓ Mark Unit Taught</button>
+                            <button class="btn-outline" onclick="markUnitTaught('${unit.id}', false)">Clear Unit</button>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="card" style="padding:16px;margin-bottom:18px;background:var(--bg-surface-2);">
+                        <div style="font-size:0.86rem;font-weight:800;color:var(--text-head);margin-bottom:10px;">+ Add New Topic &amp; Google Drive Notes Link</div>
+                        <div class="form-grid" style="margin-bottom:10px;">
+                            <div class="form-field">
+                                <label class="form-label" for="newTopicTitle">Topic Name</label>
+                                <input id="newTopicTitle" type="text" class="field-input" placeholder="e.g., Strassen's Matrix Multiplication">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="newTopicNotes">Google Drive Notes / PDF Link (Optional)</label>
+                                <input id="newTopicNotes" type="url" class="field-input" placeholder="https://drive.google.com/file/d/.../view">
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                            <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;font-weight:700;color:var(--text-head);cursor:pointer;">
+                                <input type="checkbox" id="newTopicTaught" style="width:16px;height:16px;accent-color:var(--success);">
+                                Already taught in class
+                            </label>
+                            <button class="btn-solid" onclick="addTopicFromStudio()">+ Add Topic to Unit</button>
+                        </div>
+                    </div>
+
+                    <div style="font-size:0.84rem;font-weight:800;color:var(--text-head);">
+                        Topics in ${unit ? escapeHtml(unit.title) : 'Unit'} (${unit ? unit.topics.length : 0})
+                    </div>
+                    <div class="studio-list">
+                        ${unit && unit.topics.length ? unit.topics.map((t, idx) => {
+                            const isTaught = activeConfig.officialProgress.includes(t.id);
+                            const hasNotes = t.notesUrl && t.notesUrl.trim();
+                            const sims = getSimulatorsForTopic(t.id);
+                            return `
+                                <div class="studio-row">
+                                    <div class="studio-row-info">
+                                        <div class="studio-row-title">${idx + 1}. ${escapeHtml(t.name)}</div>
+                                        <div class="studio-row-meta">
+                                            ${isTaught ? '✓ Taught' : '○ Upcoming'} ·
+                                            ${hasNotes ? `Notes: ${escapeHtml(t.notesUrl)}` : 'No Notes link yet'}
+                                            ${sims.length ? ` · ▶ ${sims.length} Simulator(s)` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="control-group">
+                                        <button class="btn-mini-admin" onclick="toggleTopicTaught('${t.id}'); renderStudioBody();">${isTaught ? 'Unmark' : 'Mark Taught'}</button>
+                                        <button class="btn-mini-admin" onclick="openTopicEditModal('${unit.id}', '${t.id}')">Edit / Notes</button>
+                                        <button class="btn-mini-admin" onclick="moveTopic('${unit.id}', '${t.id}', -1)" title="Move Up">↑</button>
+                                        <button class="btn-mini-admin" onclick="moveTopic('${unit.id}', '${t.id}', 1)" title="Move Down">↓</button>
+                                        <button class="btn-mini-admin danger" onclick="deleteTopic('${unit.id}', '${t.id}')">Delete</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') : '<p style="font-size:0.85rem;color:var(--text-muted);padding:12px 0;">No topics in this unit yet.</p>'}
+                    </div>
+                `;
+            } else if (currentStudioTab === 'simulators') {
+                const topicOptGroups = activeConfig.syllabusData.map(u => `
+                    <optgroup label="${escapeHtml(u.title)}">
+                        ${u.topics.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('')}
+                    </optgroup>
+                `).join('');
+
+                body.innerHTML = `
+                    <div class="card" style="padding:18px;margin-bottom:20px;background:var(--bg-surface-2);">
+                        <div style="font-size:0.9rem;font-weight:800;color:var(--text-head);margin-bottom:6px;">Upload &amp; Attach Simulator (.html) to a Topic</div>
+                        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;">
+                            Upload a standalone <code>.html</code> algorithm visualization file or enter a hosted path/URL. Linking it to a topic shows a <strong>▶ Simulator</strong> button right next to that topic's Notes!
+                        </p>
+
+                        <div class="dropzone" id="simDropzone" onclick="document.getElementById('simFileInput').click()">
+                            <input type="file" id="simFileInput" accept=".html,.htm" style="display:none;" onchange="handleSimFileSelected(this.files[0])">
+                            <div style="font-weight:700;color:var(--text-head);font-size:0.88rem;" id="simDropLabel">
+                                ${pendingUploadedFilename ? `✓ Loaded: ${escapeHtml(pendingUploadedFilename)} (${Math.max(1, Math.round(pendingUploadedHtml.length / 1024))} KB)` : '📁 Click or drag & drop a .html simulator file here'}
+                            </div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Standalone HTML/CSS/JS files embed directly into your exported GitHub site</div>
+                        </div>
+
+                        <div class="form-grid" style="margin-top:14px;">
+                            <div class="form-field">
+                                <label class="form-label" for="simTitleInput">Simulator Title</label>
+                                <input id="simTitleInput" type="text" class="field-input" placeholder="e.g., Merge Sort Visualizer">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="simTopicSelect">Link to Course Topic</label>
+                                <select id="simTopicSelect" class="field-input">
+                                    <option value="">— General / Unlinked —</option>
+                                    ${topicOptGroups}
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="simCategorySelect">Category</label>
+                                <select id="simCategorySelect" class="field-input">
+                                    <option value="Sorting & Searching">Sorting &amp; Searching</option>
+                                    <option value="Design Techniques">Design Techniques</option>
+                                    <option value="Matrix Computation">Matrix Computation</option>
+                                    <option value="Graph Algorithms">Graph Algorithms</option>
+                                    <option value="Complexity & Theory">Complexity &amp; Theory</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="simComplexityInput">Time Complexity Badge</label>
+                                <input id="simComplexityInput" type="text" class="field-input" placeholder="e.g., O(n log n)">
+                            </div>
+                            <div class="form-field full">
+                                <label class="form-label" for="simDescInput">Short Description</label>
+                                <input id="simDescInput" type="text" class="field-input" placeholder="Interactive step-by-step visualization covered in lecture.">
+                            </div>
+                            <div class="form-field full">
+                                <label class="form-label" for="simUrlInput">Or External URL / Repo File Path (optional if .html uploaded above)</label>
+                                <input id="simUrlInput" type="text" class="field-input" placeholder="e.g., Html/merge-sort.html or https://...">
+                            </div>
+                        </div>
+                        <div style="display:flex;justify-content:flex-end;gap:10px;">
+                            ${pendingUploadedHtml ? `<button class="btn-outline" onclick="pendingUploadedHtml='';pendingUploadedFilename='';renderStudioBody();">Clear File</button>` : ''}
+                            <button class="btn-solid" onclick="addSimulatorFromStudio()">+ Publish Simulator</button>
+                        </div>
+                    </div>
+
+                    <div style="font-size:0.84rem;font-weight:800;color:var(--text-head);">Published Simulators (${activeConfig.simulatorData.length})</div>
+                    <div class="studio-list">
+                        ${activeConfig.simulatorData.length ? activeConfig.simulatorData.map(s => {
+                            const linked = s.topicId ? getTopicById(s.topicId) : null;
+                            return `
+                                <div class="studio-row">
+                                    <div class="studio-row-info">
+                                        <div class="studio-row-title">${escapeHtml(s.title)} <span class="mono-badge" style="margin-left:6px;">${escapeHtml(s.complexity || 'Interactive')}</span></div>
+                                        <div class="studio-row-meta">
+                                            ${escapeHtml(s.category)} ·
+                                            ${linked ? `Topic: ${escapeHtml(linked.topic.name)}` : 'General'} ·
+                                            ${s.htmlContent ? `Embedded .html (${Math.max(1, Math.round(s.htmlContent.length / 1024))} KB)` : escapeHtml(s.url)}
+                                        </div>
+                                    </div>
+                                    <div class="control-group">
+                                        <button class="btn-mini-admin" onclick="launchSimulator('${s.id}')">Test</button>
+                                        <button class="btn-mini-admin danger" onclick="deleteSimulator('${s.id}')">Remove</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') : '<p style="font-size:0.85rem;color:var(--text-muted);padding:12px 0;">No simulators added yet. Upload a .html file above after covering a topic in class.</p>'}
+                    </div>
+                `;
+                setupDropzoneHandlers();
+            } else if (currentStudioTab === 'settings') {
+                const m = activeConfig.meta;
+                body.innerHTML = `
+                    <div class="card" style="padding:18px;margin-bottom:18px;background:var(--bg-surface-2);">
+                        <div style="font-size:0.9rem;font-weight:800;color:var(--text-head);margin-bottom:12px;">Portal Metadata &amp; Security</div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label class="form-label" for="metaTitle">Course Title</label>
+                                <input id="metaTitle" class="field-input" value="${escapeHtml(m.courseTitle)}">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="metaBadge">Program / Semester Badge</label>
+                                <input id="metaBadge" class="field-input" value="${escapeHtml(m.badge)}">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="metaDept">Department</label>
+                                <input id="metaDept" class="field-input" value="${escapeHtml(m.department)}">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="metaUpdated">Last Updated Label</label>
+                                <input id="metaUpdated" class="field-input" value="${escapeHtml(m.lastUpdated)}" placeholder="e.g., Dec 2026">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="metaPass">Faculty Admin Password</label>
+                                <input id="metaPass" type="text" class="field-input" value="${escapeHtml(m.adminPassword || 'admin')}">
+                            </div>
+                        </div>
+                        <div style="display:flex;justify-content:flex-end;">
+                            <button class="btn-solid" onclick="savePortalSettings()">Save Settings</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding:18px;">
+                        <div style="font-size:0.9rem;font-weight:800;color:var(--text-head);margin-bottom:6px;">Publish Changes to GitHub</div>
+                        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:14px;">
+                            Download the updated <code>index.html</code> containing all your topics, Google Drive Notes links, and uploaded simulators, then upload/commit it to your GitHub repository.
+                        </p>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button class="btn-solid success" onclick="downloadUpdatedHtml()">⬇ Download Updated index.html</button>
+                            <button class="btn-outline" onclick="copyConfigCode()">📋 Copy COURSE_CONFIG Snippet</button>
+                            <button class="btn-outline" onclick="exportJsonBackup()">⬇ Backup JSON</button>
+                            <button class="btn-outline" onclick="clearFacultyDraft()" style="color:var(--danger);">↺ Discard Local Draft</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function setupDropzoneHandlers() {
+            const dz = document.getElementById('simDropzone');
+            if (!dz) return;
+            dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+            dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+            dz.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dz.classList.remove('dragover');
+                if (e.dataTransfer.files.length) handleSimFileSelected(e.dataTransfer.files[0]);
+            });
+        }
+
+        function handleSimFileSelected(file) {
+            if (!file) return;
+            if (!/\.html?$/i.test(file.name)) { showToast('Please select a .html or .htm file'); return; }
+            const reader = new FileReader();
+            reader.onload = () => {
+                pendingUploadedHtml = String(reader.result || '');
+                pendingUploadedFilename = file.name;
+                const cleanTitle = file.name.replace(/\.html?$/i, '').replace(/[_-]+/g, ' ').trim();
+                const titleEl = document.getElementById('simTitleInput');
+                if (titleEl && !titleEl.value.trim()) titleEl.value = cleanTitle;
+                const labelEl = document.getElementById('simDropLabel');
+                if (labelEl) labelEl.textContent = `✓ Loaded: ${file.name} (${Math.max(1, Math.round(pendingUploadedHtml.length / 1024))} KB)`;
+                showToast(`Loaded ${file.name}`);
+            };
+            reader.readAsText(file);
+        }
+
+        function addUnitPrompt() {
+            const title = prompt('Enter new unit title (e.g., Unit 6: Approximation Algorithms):');
+            if (!title || !title.trim()) return;
+            const desc = prompt('Short unit subtitle:', 'Advanced Algorithmic Topics') || 'Course Unit';
+            const num = activeConfig.syllabusData.length + 1;
+            const id = 'unit' + Date.now().toString(36);
+            activeConfig.syllabusData.push({ id, code: `UNIT ${String(num).padStart(2, '0')}`, title: title.trim(), desc: desc.trim(), topics: [] });
+            studioSelectedUnitId = id;
+            persistFacultyDraft(); renderSidebar(); refreshCurrentView(); renderStudioBody();
+            showToast('New unit added');
+        }
+
+        function renameUnitPrompt(unitId) {
+            const unit = activeConfig.syllabusData.find(u => u.id === unitId);
+            if (!unit) return;
+            const title = prompt('Update unit title:', unit.title);
+            if (title && title.trim()) unit.title = title.trim();
+            const desc = prompt('Update unit description:', unit.desc);
+            if (desc !== null) unit.desc = desc.trim();
+            persistFacultyDraft(); renderSidebar(); refreshCurrentView(); renderStudioBody();
+        }
+
+        function markUnitTaught(unitId, taught) {
+            const unit = activeConfig.syllabusData.find(u => u.id === unitId);
+            if (!unit) return;
+            const ids = unit.topics.map(t => t.id);
+            if (taught) ids.forEach(id => { if (!activeConfig.officialProgress.includes(id)) activeConfig.officialProgress.push(id); });
+            else activeConfig.officialProgress = activeConfig.officialProgress.filter(id => !ids.includes(id));
+            persistFacultyDraft(); renderSidebar(); refreshCurrentView(); renderStudioBody();
+        }
+
+        function addTopicFromStudio() {
+            const name = document.getElementById('newTopicTitle').value.trim();
+            const notesUrl = document.getElementById('newTopicNotes').value.trim();
+            const taught = document.getElementById('newTopicTaught').checked;
+            if (!name) { showToast('Enter a topic name first'); return; }
+            const unit = activeConfig.syllabusData.find(u => u.id === studioSelectedUnitId);
+            if (!unit) return;
+            const id = 't-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+            unit.topics.push({ id, name, notesUrl, downloadUrl: '' });
+            if (taught) activeConfig.officialProgress.push(id);
+            persistFacultyDraft(); renderSidebar(); refreshCurrentView(); renderStudioBody();
+            showToast(`Added "${name}"`);
+        }
+
+        function moveTopic(unitId, topicId, dir) {
+            const unit = activeConfig.syllabusData.find(u => u.id === unitId);
+            if (!unit) return;
+            const idx = unit.topics.findIndex(t => t.id === topicId);
+            const next = idx + dir;
+            if (idx < 0 || next < 0 || next >= unit.topics.length) return;
+            [unit.topics[idx], unit.topics[next]] = [unit.topics[next], unit.topics[idx]];
+            persistFacultyDraft(); refreshCurrentView(); renderStudioBody();
+        }
+
+        function deleteTopic(unitId, topicId) {
+            const unit = activeConfig.syllabusData.find(u => u.id === unitId);
+            if (!unit) return;
+            const topic = unit.topics.find(t => t.id === topicId);
+            if (!topic || !confirm(`Remove topic "${topic.name}"?`)) return;
+            unit.topics = unit.topics.filter(t => t.id !== topicId);
+            activeConfig.officialProgress = activeConfig.officialProgress.filter(id => id !== topicId);
+            activeConfig.simulatorData.forEach(s => { if (s.topicId === topicId) s.topicId = ''; });
+            persistFacultyDraft(); renderSidebar(); refreshCurrentView();
+            if (document.getElementById('studioModal').classList.contains('active')) renderStudioBody();
+            showToast('Topic removed');
+        }
+
+        function openTopicEditModal(unitId, topicId) {
+            editingTopicCtx = topicId ? { unitId, topicId } : { unitId, topicId: null };
+            const unitSelect = document.getElementById('editTopicUnit');
+            unitSelect.innerHTML = activeConfig.syllabusData.map(u => `<option value="${u.id}">${escapeHtml(u.title)}</option>`).join('');
+            unitSelect.value = unitId;
+
+            if (topicId) {
+                const found = getTopicById(topicId);
+                document.getElementById('topicEditHeading').textContent = 'Edit Topic & Notes';
+                document.getElementById('editTopicName').value = found.topic.name;
+                document.getElementById('editTopicNotes').value = found.topic.notesUrl || '';
+                document.getElementById('editTopicDownload').value = found.topic.downloadUrl || '';
+                document.getElementById('editTopicTaught').checked = activeConfig.officialProgress.includes(topicId);
+            } else {
+                document.getElementById('topicEditHeading').textContent = 'Add Topic & Notes';
+                document.getElementById('editTopicName').value = '';
+                document.getElementById('editTopicNotes').value = '';
+                document.getElementById('editTopicDownload').value = '';
+                document.getElementById('editTopicTaught').checked = false;
+            }
+            document.getElementById('topicEditModal').classList.add('active');
+            setTimeout(() => document.getElementById('editTopicName').focus(), 60);
+        }
+
+        function closeTopicEditModal() { document.getElementById('topicEditModal').classList.remove('active'); editingTopicCtx = null; }
+
+        function saveTopicEditModal() {
+            if (!editingTopicCtx) return;
+            const name = document.getElementById('editTopicName').value.trim();
+            const notesUrl = document.getElementById('editTopicNotes').value.trim();
+            const downloadUrl = document.getElementById('editTopicDownload').value.trim();
+            const targetUnitId = document.getElementById('editTopicUnit').value;
+            const isTaught = document.getElementById('editTopicTaught').checked;
+
+            if (!name) { showToast('Topic name cannot be empty'); return; }
+
+            if (editingTopicCtx.topicId) {
+                const { unit: oldUnit, topic } = getTopicById(editingTopicCtx.topicId);
+                topic.name = name;
+                topic.notesUrl = notesUrl;
+                topic.downloadUrl = downloadUrl;
+                if (oldUnit.id !== targetUnitId) {
+                    oldUnit.topics = oldUnit.topics.filter(t => t.id !== topic.id);
+                    const newUnit = activeConfig.syllabusData.find(u => u.id === targetUnitId);
+                    if (newUnit) newUnit.topics.push(topic);
+                }
+                if (isTaught && !activeConfig.officialProgress.includes(topic.id)) activeConfig.officialProgress.push(topic.id);
+                if (!isTaught) activeConfig.officialProgress = activeConfig.officialProgress.filter(id => id !== topic.id);
+            } else {
+                const newId = 't-' + Date.now().toString(36);
+                const targetUnit = activeConfig.syllabusData.find(u => u.id === targetUnitId);
+                if (targetUnit) targetUnit.topics.push({ id: newId, name, notesUrl, downloadUrl });
+                if (isTaught) activeConfig.officialProgress.push(newId);
+            }
+
+            closeTopicEditModal();
+            persistFacultyDraft(); renderSidebar(); refreshCurrentView();
+            if (document.getElementById('studioModal').classList.contains('active')) renderStudioBody();
+            showToast('Topic updated');
+        }
+
+        function addSimulatorFromStudio() {
+            const title = document.getElementById('simTitleInput').value.trim();
+            const topicId = document.getElementById('simTopicSelect').value;
+            const category = document.getElementById('simCategorySelect').value;
+            const complexity = document.getElementById('simComplexityInput').value.trim() || 'Interactive';
+            const desc = document.getElementById('simDescInput').value.trim() || 'Interactive algorithm visualization covered in lecture.';
+            const url = document.getElementById('simUrlInput').value.trim();
+
+            if (!title) { showToast('Enter a simulator title'); return; }
+            if (!pendingUploadedHtml && !url) { showToast('Upload a .html file or enter a simulator URL'); return; }
+
+            const toneMap = {
+                'Sorting & Searching': 'accent-green',
+                'Matrix Computation': 'accent-violet',
+                'Graph Algorithms': 'accent-amber',
+                'Design Techniques': '',
+                'Complexity & Theory': 'accent-violet'
+            };
+
+            activeConfig.simulatorData.push({
+                id: 'sim-' + Date.now().toString(36),
+                title, topicId, category, complexity, desc,
+                url: url || '',
+                htmlContent: pendingUploadedHtml || '',
+                tone: toneMap[category] || ''
+            });
+
+            pendingUploadedHtml = '';
+            pendingUploadedFilename = '';
+            persistFacultyDraft(); renderSidebar(); refreshCurrentView(); renderStudioBody();
+            showToast(`Published simulator "${title}"`);
+        }
+
+        function deleteSimulator(simId) {
+            activeConfig.simulatorData = activeConfig.simulatorData.filter(s => s.id !== simId);
+            persistFacultyDraft(); renderSidebar(); refreshCurrentView();
+            if (document.getElementById('studioModal').classList.contains('active')) renderStudioBody();
+            showToast('Simulator removed');
+        }
+
+        function savePortalSettings() {
+            const m = activeConfig.meta;
+            m.courseTitle = document.getElementById('metaTitle').value.trim() || m.courseTitle;
+            m.badge = document.getElementById('metaBadge').value.trim() || m.badge;
+            m.department = document.getElementById('metaDept').value.trim() || m.department;
+            m.lastUpdated = document.getElementById('metaUpdated').value.trim() || m.lastUpdated;
+            m.adminPassword = document.getElementById('metaPass').value || 'admin';
+            persistFacultyDraft(); applyCourseMeta(); refreshCurrentView();
+            showToast('Portal settings saved');
+        }
+
+        /* =================================================================
+         * EXPORT FOR GITHUB PAGES
+         * ================================================================= */
+        function buildSafeConfigLiteral() {
+            return 'const COURSE_CONFIG = ' + JSON.stringify(activeConfig, null, 4)
+                .replace(/</g, '\\u003c')
+                .replace(/\u2028/g, '\\u2028')
+                .replace(/\u2029/g, '\\u2029') + ';';
+        }
+
+        function copyConfigCode() {
+            const snippet = `/*__CONFIG_START__*/\n        ${buildSafeConfigLiteral()}\n        /*__CONFIG_END__*/`;
+            navigator.clipboard.writeText(snippet).then(() => showToast('COURSE_CONFIG copied to clipboard!'))
+                .catch(() => prompt('Copy COURSE_CONFIG:', snippet));
+        }
+
+        function downloadUpdatedHtml() {
+            if (!baseHtmlTemplate) { showToast('Base template unavailable; use Copy Config.'); return; }
+            const markerRegex = /\/\*__CONFIG_START__\*\/[\s\S]*?\/\*__CONFIG_END__\*\//;
+            if (!markerRegex.test(baseHtmlTemplate)) { showToast('Config markers not found.'); return; }
+            const replacement = `/*__CONFIG_START__*/\n        ${buildSafeConfigLiteral()}\n        /*__CONFIG_END__*/`;
+            const finalHtml = baseHtmlTemplate.replace(markerRegex, () => replacement);
+            const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'index.html';
+            document.body.appendChild(a); a.click(); a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Downloaded updated index.html for GitHub!');
+        }
+
+        function exportJsonBackup() {
+            const blob = new Blob([JSON.stringify(activeConfig, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'aoa-course-backup.json';
+            document.body.appendChild(a); a.click(); a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Downloaded JSON backup');
+        }
+
+        /* =================================================================
+         * SIMULATOR LAUNCHER
+         * ================================================================= */
+        function launchSimulator(simId) {
+            const sim = activeConfig.simulatorData.find(s => s.id === simId);
+            if (!sim) return;
+            if (sim.htmlContent) {
+                activeViewerSim = sim;
+                const linked = sim.topicId ? getTopicById(sim.topicId) : null;
+                document.getElementById('simViewerTitle').textContent = sim.title;
+                document.getElementById('simViewerMeta').textContent = `${sim.category} • ${sim.complexity || 'Interactive'}${linked ? ' • ' + linked.topic.name : ''}`;
+                document.getElementById('simViewerFrame').srcdoc = sim.htmlContent;
+                document.getElementById('simViewerModal').classList.add('active');
+            } else if (sim.url) {
+                window.open(sim.url, '_blank', 'noopener');
+            }
+        }
+
+        function closeSimViewer() {
+            document.getElementById('simViewerModal').classList.remove('active');
+            document.getElementById('simViewerFrame').srcdoc = '';
+            activeViewerSim = null;
+        }
+
+        function openCurrentSimInNewTab() {
+            if (!activeViewerSim || !activeViewerSim.htmlContent) return;
+            const blob = new Blob([activeViewerSim.htmlContent], { type: 'text/html;charset=utf-8' });
+            window.open(URL.createObjectURL(blob), '_blank', 'noopener');
+        }
+
+        /* =================================================================
+         * THEME
+         * ================================================================= */
+        function updateThemeIcon() {
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('themeIcon').innerHTML = isDark
+                ? `<circle cx="12" cy="12" r="5"></circle><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>`
+                : `<path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('aoa_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+            updateThemeIcon();
+        }
+
+        /* =================================================================
+         * SIDEBAR & ROUTING
+         * ================================================================= */
+        function renderSidebar() {
+            document.getElementById('navMain').innerHTML = `
+                <li class="nav-item ${currentView === 'dashboard' ? 'active' : ''}" onclick="setView('dashboard')">
+                    <span class="nav-item-left">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                        <span>Dashboard</span>
+                    </span>
+                </li>
+                <li class="nav-item ${currentView === 'simulators' ? 'active' : ''}" onclick="setView('simulators')">
+                    <span class="nav-item-left">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <span>Simulators</span>
+                    </span>
+                    <span class="nav-pill">${activeConfig.simulatorData.length}</span>
+                </li>
+                <li class="nav-item ${currentView === 'complexity' ? 'active' : ''}" onclick="setView('complexity')">
+                    <span class="nav-item-left">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        <span>Complexity &amp; Lab</span>
+                    </span>
+                    <span class="nav-pill">Lab</span>
+                </li>
+            `;
+
+            document.getElementById('navUnits').innerHTML = activeConfig.syllabusData.map((u, idx) => {
+                const prog = calculateUnitProgress(u.id);
+                const dotColor = UNIT_DOT_COLORS[idx % UNIT_DOT_COLORS.length];
+                return `
+                    <li class="nav-item ${currentView === u.id ? 'active' : ''}" onclick="setView('${u.id}')">
+                        <span class="nav-item-left">
+                            <span class="nav-dot" style="background:${dotColor};color:${dotColor};"></span>
+                            <span>Unit ${idx + 1}</span>
+                        </span>
+                        <span class="nav-pill">${prog}%</span>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        function setHeading(crumb, title) {
+            document.getElementById('pageTitle').innerHTML = `
+                <span class="breadcrumb">${escapeHtml(crumb)}</span>
+                <h2>${escapeHtml(title)}</h2>
+            `;
+        }
+
+        function setView(viewId) {
+            vizAbort = true;
+            vizRunning = false;
+            currentView = viewId;
+            activeUnitFilter = 'all';
+            document.getElementById('searchInput').value = '';
+            renderSidebar();
+            toggleSidebar(false);
+            refreshCurrentView();
+            window.scrollTo(0, 0);
+        }
+
+        function refreshCurrentView() {
+            if (currentView === 'dashboard') renderDashboard();
+            else if (currentView === 'simulators') renderSimulators();
+            else if (currentView === 'complexity') renderComplexityLab();
+            else if (currentView === 'search') handleSearch();
+            else renderUnit(currentView);
+        }
+
+        function toggleSidebar(force) {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebarBackdrop');
+            const next = typeof force === 'boolean' ? force : !sb.classList.contains('active');
+            sb.classList.toggle('active', next);
+            bd.classList.toggle('active', next);
+        }
+
+        /* =================================================================
+         * DASHBOARD RENDER (NO WELCOME BANNER — COLORFUL & ANIMATED)
+         * ================================================================= */
+        function renderDashboard() {
+            const stats = getProgressStats();
+            const m = activeConfig.meta;
+            setHeading(m.badge, 'Course Dashboard');
+
+            const r = 27;
+            const circ = 2 * Math.PI * r;
+            const officialOffset = circ - (stats.percentage / 100) * circ;
+
+            let html = `
+                <div class="stats-grid">
+                    <div class="card stat-card stat-emerald anim-stagger" style="--i:0;">
+                        <div class="ring-wrap">
+                            <svg viewBox="0 0 66 66">
+                                <defs>
+                                    <linearGradient id="ringGradEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#10b981"/>
+                                        <stop offset="100%" stop-color="#06b6d4"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle class="ring-bg" cx="33" cy="33" r="${r}"></circle>
+                                <circle class="ring-fg" cx="33" cy="33" r="${r}" stroke-dasharray="${circ}" stroke-dashoffset="${officialOffset}"></circle>
+                            </svg>
+                            <div class="ring-val">${stats.percentage}%</div>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">${stats.completed}/${stats.total}</div>
+                            <div class="stat-label">Lectures Covered</div>
+                            <div class="stat-sub">Official class progress</div>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card stat-azure anim-stagger" style="--i:1;cursor:pointer;" onclick="setView('unit1')">
+                        <div class="stat-icon-box grad-azure">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">${stats.notesReady}</div>
+                            <div class="stat-label">Lecture Notes Ready</div>
+                            <div class="stat-sub">View &amp; Download PDFs</div>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card stat-violet anim-stagger" style="--i:2;cursor:pointer;" onclick="setView('simulators')">
+                        <div class="stat-icon-box grad-violet">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">${activeConfig.simulatorData.length}</div>
+                            <div class="stat-label">Topic Simulators</div>
+                            <div class="stat-sub">${activeConfig.simulatorData.length === 0 ? 'Added per topic' : 'Interactive HTML demos'}</div>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card stat-amber anim-stagger" style="--i:3;cursor:pointer;" onclick="setView('complexity')">
+                        <div class="stat-icon-box grad-amber">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">${activeConfig.syllabusData.length} Units</div>
+                            <div class="stat-label">${stats.total} Syllabus Topics</div>
+                            <div class="stat-sub">Open Complexity &amp; Lab →</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-row">
+                    <div class="section-title-group">
+                        <h3 class="section-header">Course Units</h3>
+                        <span class="section-count">${activeConfig.syllabusData.length} Units</span>
+                    </div>
+                    ${isAdmin ? `<button class="btn-solid" onclick="openFacultyStudio('topics')">⚙ Manage Units &amp; Topics</button>` : ''}
+                </div>
+                <div class="units-grid">
+            `;
+
+            activeConfig.syllabusData.forEach((unit, idx) => {
+                const uProg = calculateUnitProgress(unit.id);
+                const notesCount = unit.topics.filter(t => t.notesUrl && t.notesUrl.trim() && t.notesUrl !== '#').length;
+                const previewTopics = unit.topics.slice(0, 3).map(t => `<span class="mini-chip">${escapeHtml(t.name)}</span>`).join('');
+                const moreCount = Math.max(0, unit.topics.length - 3);
+                const themeClass = `theme-${idx % 5}`;
+
+                html += `
+                    <article class="card unit-card ${themeClass} anim-stagger" style="--i:${idx + 4};" onclick="setView('${unit.id}')">
+                        <div class="unit-card-top">
+                            <span class="unit-chip">${escapeHtml(unit.code)}</span>
+                            <span class="unit-notes-count">${notesCount}/${unit.topics.length} Notes</span>
+                        </div>
+                        <h3>${escapeHtml(unit.title)}</h3>
+                        <p class="unit-desc">${escapeHtml(unit.desc)}</p>
+                        <div class="topic-preview-chips">
+                            ${previewTopics || '<span class="mini-chip">No topics yet</span>'}
+                            ${moreCount > 0 ? `<span class="mini-chip">+${moreCount} more</span>` : ''}
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: ${uProg}%"></div>
+                        </div>
+                        <div class="unit-meta">
+                            <span>${unit.topics.length} Topics</span>
+                            <span>${uProg}% Covered</span>
+                        </div>
+                    </article>
+                `;
+            });
+
+            html += `</div>`;
+
+            // Topic Simulators section on Dashboard
+            html += `
+                <div class="section-row">
+                    <div class="section-title-group">
+                        <h3 class="section-header">Topic Simulators</h3>
+                        <span class="section-count">${activeConfig.simulatorData.length} Published</span>
+                    </div>
+                    <div class="control-group">
+                        ${isAdmin ? `<button class="btn-solid" onclick="openFacultyStudio('simulators')">+ Upload .html Simulator</button>` : ''}
+                        <button class="btn-outline" onclick="setView('simulators')">View Simulators →</button>
+                    </div>
+                </div>
+            `;
+
+            if (activeConfig.simulatorData.length === 0) {
+                html += `
+                    <div class="empty-state anim-stagger" style="--i:9;">
+                        <div class="empty-state-icon">
+                            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3>No Topic Simulators Published Yet</h3>
+                        <p>Interactive simulators will be uploaded and linked to their syllabus topics right after each algorithm is covered in class.</p>
+                        <button class="btn-outline" onclick="setView('complexity')">Explore Built-in Complexity &amp; Sorting Lab →</button>
+                    </div>
+                `;
+            } else {
+                html += `<div class="units-grid">${activeConfig.simulatorData.slice(0, 6).map((s, i) => renderSimulatorCard(s, i)).join('')}</div>`;
+            }
+
+            document.getElementById('contentArea').innerHTML = html;
+        }
+
+        function renderSimulatorCard(sim, idx = 0) {
+            const linked = sim.topicId ? getTopicById(sim.topicId) : null;
+            return `
+                <article class="card sim-card ${sim.tone || ''} anim-stagger" style="--i:${idx};" onclick="launchSimulator('${sim.id}')">
+                    <div class="sim-badges">
+                        <span class="sim-cat">${escapeHtml(sim.category)}</span>
+                        <span class="sim-complexity">${escapeHtml(sim.complexity || 'Interactive')}</span>
+                    </div>
+                    <h3>${escapeHtml(sim.title)}</h3>
+                    <p>${escapeHtml(sim.desc)}</p>
+                    ${linked ? `<span class="sim-topic-tag">Topic: ${escapeHtml(linked.topic.name)}</span>` : ''}
+                    <div class="sim-footer">
+                        <span>Launch Simulator</span>
+                        <div class="control-group">
+                            ${isAdmin ? `<button class="btn-mini-admin danger" onclick="event.stopPropagation(); deleteSimulator('${sim.id}')">Remove</button>` : ''}
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        /* =================================================================
+         * SIMULATORS VIEW
+         * ================================================================= */
+        function setSimCategory(cat) { activeSimCategory = cat; renderSimulators(); }
+
+        function renderSimulators() {
+            setHeading('Interactive Visualizations', 'Algorithm Simulators');
+            const allSims = activeConfig.simulatorData;
+            const categories = ['All', ...new Set(allSims.map(s => s.category))];
+            const filtered = activeSimCategory === 'All' ? allSims : allSims.filter(s => s.category === activeSimCategory);
+
+            let html = `
+                <div class="back-nav">
+                    <button class="btn-back" onclick="setView('dashboard')">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Back to Dashboard
+                    </button>
+                    <div class="control-group">
+                        ${isAdmin ? `<button class="btn-solid" onclick="openFacultyStudio('simulators')">+ Upload .html Simulator</button>` : ''}
+                        <button class="btn-outline" onclick="setView('complexity')">Open Complexity &amp; Lab →</button>
+                    </div>
+                </div>
+            `;
+
+            if (allSims.length === 0) {
+                html += `
+                    <div class="empty-state anim-stagger" style="--i:0;">
+                        <div class="empty-state-icon">
+                            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        </div>
+                        <h3>Simulators Will Appear After Lectures</h3>
+                        <p>No topic simulators have been published yet. Once a topic is taught in class, its interactive simulator will appear both here and directly inside that topic's unit page.</p>
+                        ${isAdmin ? `<button class="btn-solid" onclick="openFacultyStudio('simulators')">+ Upload First .html Simulator</button>` : `<button class="btn-outline" onclick="setView('complexity')">Try Built-in Sorting Sandbox →</button>`}
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="section-row">
+                        <div class="filter-pills">
+                            ${categories.map(cat => {
+                                const count = cat === 'All' ? allSims.length : allSims.filter(s => s.category === cat).length;
+                                return `<button class="pill-btn ${activeSimCategory === cat ? 'active' : ''}" onclick="setSimCategory('${escapeHtml(cat)}')">${escapeHtml(cat)} (${count})</button>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                    <div class="units-grid">
+                        ${filtered.map((s, i) => renderSimulatorCard(s, i)).join('')}
+                    </div>
+                `;
+            }
+
+            document.getElementById('contentArea').innerHTML = html;
+        }
+
+        /* =================================================================
+         * UNIT DETAIL VIEW (DUAL NOTES: VIEW + DOWNLOAD, NO MARK REVISED)
+         * ================================================================= */
+        function setUnitFilter(filter) { activeUnitFilter = filter; renderUnit(currentView); }
+
+        function renderUnit(unitId) {
+            const unitIdx = activeConfig.syllabusData.findIndex(u => u.id === unitId);
+            const unit = activeConfig.syllabusData[unitIdx];
+            if (!unit) return;
+
+            const themeClass = `theme-${unitIdx % 5}`;
+            setHeading(unit.code + ' • Lecture Notes', unit.title);
+            const uProg = calculateUnitProgress(unit.id);
+            const notesCount = unit.topics.filter(t => t.notesUrl && t.notesUrl.trim() && t.notesUrl !== '#').length;
+
+            const filteredTopics = unit.topics.filter(t => {
+                if (activeUnitFilter === 'notes') return t.notesUrl && t.notesUrl.trim() && t.notesUrl !== '#';
+                if (activeUnitFilter === 'taught') return activeConfig.officialProgress.includes(t.id);
+                return true;
+            });
+
+            let html = `
+                <div class="back-nav">
+                    <button class="btn-back" onclick="setView('dashboard')">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Back to Dashboard
+                    </button>
+                    <div class="control-group">
+                        ${isAdmin ? `<button class="btn-solid" onclick="openTopicEditModal('${unit.id}', null)">+ Add Topic</button>` : ''}
+                        <div class="filter-pills">
+                            <button class="pill-btn ${activeUnitFilter === 'all' ? 'active' : ''}" onclick="setUnitFilter('all')">All (${unit.topics.length})</button>
+                            <button class="pill-btn ${activeUnitFilter === 'notes' ? 'active' : ''}" onclick="setUnitFilter('notes')">Notes Ready (${notesCount})</button>
+                            <button class="pill-btn ${activeUnitFilter === 'taught' ? 'active' : ''}" onclick="setUnitFilter('taught')">Taught (${unit.topics.filter(t => activeConfig.officialProgress.includes(t.id)).length})</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card unit-header-card ${themeClass} anim-stagger" style="--i:0;">
+                    <div>
+                        <span class="unit-chip" style="margin-bottom:8px;display:inline-block;">${escapeHtml(unit.code)}</span>
+                        <h3 style="font-size:1.22rem;color:var(--text-head);">${escapeHtml(unit.desc)}</h3>
+                    </div>
+                    <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+                        <div>
+                            <div style="font-family:var(--font-mono);font-size:1.3rem;font-weight:800;color:var(--success);">${uProg}%</div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">Lectures Covered</div>
+                        </div>
+                        <div>
+                            <div style="font-family:var(--font-mono);font-size:1.3rem;font-weight:800;color:var(--accent);">${notesCount}/${unit.topics.length}</div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">Notes Ready</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card anim-stagger" style="--i:1;">
+                    <ul class="topic-list">
+            `;
+
+            if (filteredTopics.length === 0) {
+                html += `<li style="padding:36px 0;text-align:center;color:var(--text-muted);">No topics match this filter yet.</li>`;
+            } else {
+                filteredTopics.forEach((topic, idx) => {
+                    html += renderTopicRow(topic, idx + 1, null, unit.id, idx);
+                });
+            }
+
+            html += `</ul></div>`;
+            document.getElementById('contentArea').innerHTML = html;
+        }
+
+        function renderTopicRow(topic, indexNum, unitSubtitle, unitId, staggerIdx = 0) {
+            const isDone = activeConfig.officialProgress.includes(topic.id);
+            const links = resolveNotesLinks(topic.notesUrl, topic.downloadUrl);
+            const linkedSims = getSimulatorsForTopic(topic.id);
+            const disabledAttr = isAdmin ? '' : 'disabled';
+            const lockedClass = isAdmin ? '' : 'locked';
+            const clickHandler = isAdmin ? `onchange="toggleTopicTaught('${topic.id}')"` : '';
+
+            return `
+                <li class="topic-item anim-stagger" style="--i:${Math.min(staggerIdx, 12)};">
+                    <div class="topic-left">
+                        ${indexNum !== null ? `<span class="topic-index">${String(indexNum).padStart(2, '0')}</span>` : ''}
+                        <label class="check-container ${lockedClass}" title="${isAdmin ? 'Click to toggle lecture status' : 'Faculty lecture status'}">
+                            <input type="checkbox" id="chk-${topic.id}" ${isDone ? 'checked' : ''} ${disabledAttr} ${clickHandler}>
+                            <span class="checkmark"></span>
+                        </label>
+                        <div class="topic-info">
+                            <span id="txt-${topic.id}" class="topic-text ${isDone ? 'completed' : ''}">${escapeHtml(topic.name)}</span>
+                            <div class="topic-sub">
+                                <span class="status-tag ${isDone ? 'taught' : 'pending'}">${isDone ? 'Taught in Class' : 'Upcoming'}</span>
+                                ${unitSubtitle ? `<span style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(unitSubtitle)}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="topic-actions">
+                        ${isAdmin && unitId ? `
+                            <button type="button" class="btn-mini-admin" onclick="openTopicEditModal('${unitId}', '${topic.id}')">✎ Edit / Notes</button>
+                            <button type="button" class="btn-mini-admin danger" onclick="deleteTopic('${unitId}', '${topic.id}')">Delete</button>
+                        ` : ''}
+                        ${linkedSims.map(s => `
+                            <button type="button" class="btn-sim-pill" onclick="launchSimulator('${s.id}')" title="Launch ${escapeHtml(s.title)}">
+                                ▶ Simulator
+                            </button>
+                        `).join('')}
+                        ${links.hasNotes ? `
+                            <a href="${escapeHtml(links.viewUrl)}" target="_blank" rel="noopener" class="btn-notes-view" title="View Notes PDF in browser">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                View Notes
+                            </a>
+                            <a href="${escapeHtml(links.downloadUrl)}" ${links.isDirectFile ? 'download' : 'target="_blank" rel="noopener"'} class="btn-notes-dl" title="Download Notes PDF">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Download
+                            </a>
+                        ` : `
+                            <span class="notes-pending-pill">Notes Pending</span>
+                        `}
+                    </div>
+                </li>
+            `;
+        }
+
+        /* =================================================================
+         * COMPLEXITY REFERENCE & LIVE SORTING SANDBOX
+         * ================================================================= */
+        function renderComplexityLab() {
+            setHeading('Built-in Interactive Lab', 'Complexity Reference & Sandbox');
+
+            document.getElementById('contentArea').innerHTML = `
+                <div class="back-nav">
+                    <button class="btn-back" onclick="setView('dashboard')">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Back to Dashboard
+                    </button>
+                </div>
+
+                <div class="playground-grid">
+                    <section class="card anim-stagger" style="--i:0;">
+                        <div class="section-row" style="margin-bottom:8px;">
+                            <div>
+                                <h3 class="section-header">Live Sorting Sandbox</h3>
+                                <p style="font-size:0.83rem;color:var(--text-muted);">Experiment with sorting mechanics directly in your browser.</p>
+                            </div>
+                        </div>
+                        <div class="viz-stage" id="vizStage"></div>
+                        <div class="viz-controls">
+                            <div class="control-group">
+                                <select id="vizAlgo" class="select-clean" aria-label="Choose sorting algorithm">
+                                    <option value="bubble">Bubble Sort — O(n²)</option>
+                                    <option value="selection">Selection Sort — O(n²)</option>
+                                    <option value="insertion">Insertion Sort — O(n²)</option>
+                                    <option value="quick">Quick Sort — O(n log n)</option>
+                                    <option value="merge">Merge Sort — O(n log n)</option>
+                                </select>
+                                <button class="btn-solid" id="vizRunBtn" onclick="runVisualizer()">▶ Run</button>
+                                <button class="btn-outline" onclick="resetVizArray()">↻ Shuffle</button>
+                            </div>
+                            <div class="control-group" style="font-size:0.8rem;color:var(--text-muted);">
+                                <label for="vizSpeed">Speed</label>
+                                <input type="range" id="vizSpeed" min="15" max="220" value="75" style="accent-color:var(--accent);">
+                            </div>
+                        </div>
+                        <div class="viz-metrics">
+                            <span>Comparisons: <strong id="vizComp">0</strong></span>
+                            <span>Swaps / Writes: <strong id="vizSwap">0</strong></span>
+                            <span>Status: <strong id="vizStatus">Ready</strong></span>
+                        </div>
+                    </section>
+
+                    <section class="card anim-stagger" style="--i:1;">
+                        <h3 class="section-header" style="margin-bottom:4px;">Asymptotic Growth Explorer</h3>
+                        <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:16px;">Drag input size <code>n</code> to compare how complexity classes scale.</p>
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;">
+                            <label for="growthN" style="font-family:var(--font-mono);font-size:0.86rem;font-weight:700;color:var(--text-head);">n = <span id="growthNVal">16</span></label>
+                            <input type="range" id="growthN" min="2" max="32" value="16" oninput="updateGrowthChart()" style="flex:1;accent-color:var(--accent);">
+                        </div>
+                        <div id="growthBars"></div>
+                        <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--bg-surface-2);border:1px solid var(--border);font-size:0.81rem;color:var(--text-muted);">
+                            <strong style="color:var(--text-head);">Master Theorem:</strong> <code>T(n) = aT(n/b) + f(n)</code><br>
+                            • Case 1: <code>f(n) = O(n^(log_b a - ε))</code> ⇒ <code>Θ(n^(log_b a))</code><br>
+                            • Case 2: <code>f(n) = Θ(n^(log_b a))</code> ⇒ <code>Θ(n^(log_b a) log n)</code><br>
+                            • Case 3: <code>f(n) = Ω(n^(log_b a + ε))</code> ⇒ <code>Θ(f(n))</code>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="card anim-stagger" style="--i:2;">
+                    <h3 class="section-header" style="margin-bottom:14px;">Unit 2 — Sorting &amp; Searching Complexity Matrix</h3>
+                    <div class="table-wrap">
+                        <table class="ref-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Best Case</th>
+                                    <th>Average Case</th>
+                                    <th>Worst Case</th>
+                                    <th>Extra Space</th>
+                                    <th>Stable</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Selection Sort</strong></td><td><span class="mono-badge warn">Ω(n²)</span></td><td><span class="mono-badge warn">Θ(n²)</span></td><td><span class="mono-badge bad">O(n²)</span></td><td><span class="mono-badge good">O(1)</span></td><td>No</td></tr>
+                                <tr><td><strong>Bubble Sort</strong></td><td><span class="mono-badge good">Ω(n)</span></td><td><span class="mono-badge warn">Θ(n²)</span></td><td><span class="mono-badge bad">O(n²)</span></td><td><span class="mono-badge good">O(1)</span></td><td>Yes</td></tr>
+                                <tr><td><strong>Insertion Sort</strong></td><td><span class="mono-badge good">Ω(n)</span></td><td><span class="mono-badge warn">Θ(n²)</span></td><td><span class="mono-badge bad">O(n²)</span></td><td><span class="mono-badge good">O(1)</span></td><td>Yes</td></tr>
+                                <tr><td><strong>Merge Sort</strong></td><td><span class="mono-badge good">Ω(n log n)</span></td><td><span class="mono-badge good">Θ(n log n)</span></td><td><span class="mono-badge good">O(n log n)</span></td><td><span class="mono-badge warn">O(n)</span></td><td>Yes</td></tr>
+                                <tr><td><strong>Heap Sort</strong></td><td><span class="mono-badge good">Ω(n log n)</span></td><td><span class="mono-badge good">Θ(n log n)</span></td><td><span class="mono-badge good">O(n log n)</span></td><td><span class="mono-badge good">O(1)</span></td><td>No</td></tr>
+                                <tr><td><strong>Quick Sort</strong></td><td><span class="mono-badge good">Ω(n log n)</span></td><td><span class="mono-badge good">Θ(n log n)</span></td><td><span class="mono-badge bad">O(n²)</span></td><td><span class="mono-badge good">O(log n)</span></td><td>No</td></tr>
+                                <tr><td><strong>Radix Sort</strong></td><td><span class="mono-badge good">Ω(d(n+k))</span></td><td><span class="mono-badge good">Θ(d(n+k))</span></td><td><span class="mono-badge good">O(d(n+k))</span></td><td><span class="mono-badge warn">O(n + k)</span></td><td>Yes</td></tr>
+                                <tr><td><strong>Bucket Sort</strong></td><td><span class="mono-badge good">Ω(n + k)</span></td><td><span class="mono-badge good">Θ(n + k)</span></td><td><span class="mono-badge bad">O(n²)</span></td><td><span class="mono-badge warn">O(n + k)</span></td><td>Yes</td></tr>
+                                <tr><td><strong>Binary Search</strong></td><td><span class="mono-badge good">Ω(1)</span></td><td><span class="mono-badge good">Θ(log n)</span></td><td><span class="mono-badge good">O(log n)</span></td><td><span class="mono-badge good">O(1)</span></td><td>—</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            `;
+
+            resetVizArray();
+            updateGrowthChart();
+        }
+
+        function updateGrowthChart() {
+            const slider = document.getElementById('growthN');
+            if (!slider) return;
+            const n = parseInt(slider.value, 10);
+            document.getElementById('growthNVal').textContent = n;
+
+            const fns = [
+                { label: 'O(1)', val: 1, color: 'linear-gradient(90deg,#10b981,#14b8a6)' },
+                { label: 'O(log₂ n)', val: Math.log2(n), color: 'linear-gradient(90deg,#06b6d4,#3b82f6)' },
+                { label: 'O(n)', val: n, color: 'linear-gradient(90deg,#3b82f6,#6366f1)' },
+                { label: 'O(n log₂ n)', val: n * Math.log2(n), color: 'linear-gradient(90deg,#8b5cf6,#d946ef)' },
+                { label: 'O(n²)', val: n * n, color: 'linear-gradient(90deg,#f59e0b,#f97316)' },
+                { label: 'O(2ⁿ)', val: Math.pow(2, Math.min(n, 20)), color: 'linear-gradient(90deg,#f43f5e,#ec4899)', raw: Math.pow(2, n) }
+            ];
+
+            const maxLog = Math.log10(Math.pow(2, Math.min(n, 20)) + 1);
+            document.getElementById('growthBars').innerHTML = fns.map(f => {
+                const displayVal = f.raw !== undefined ? f.raw : f.val;
+                const formatted = displayVal >= 1e6 ? displayVal.toExponential(1) : Math.round(displayVal).toLocaleString();
+                const pct = Math.max(4, Math.min(100, (Math.log10(f.val + 1) / maxLog) * 100));
+                return `
+                    <div class="growth-row">
+                        <span class="growth-fn">${f.label}</span>
+                        <div class="growth-track"><div class="growth-fill" style="width:${pct}%;background:${f.color};"></div></div>
+                        <span class="growth-ops">${formatted}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetVizArray() {
+            vizAbort = true; vizRunning = false; vizComparisons = 0; vizSwaps = 0;
+            vizArray = Array.from({ length: 14 }, () => Math.floor(Math.random() * 82) + 14);
+            updateVizMetrics('Ready'); renderVizBars();
+        }
+
+        function updateVizMetrics(status) {
+            const c = document.getElementById('vizComp'), s = document.getElementById('vizSwap'), st = document.getElementById('vizStatus');
+            if (c) c.textContent = vizComparisons;
+            if (s) s.textContent = vizSwaps;
+            if (st && status) st.textContent = status;
+        }
+
+        function renderVizBars(highlights = {}) {
+            const stage = document.getElementById('vizStage');
+            if (!stage) return;
+            stage.innerHTML = vizArray.map((val, i) => {
+                let cls = '';
+                if (highlights.sorted && highlights.sorted.has(i)) cls = 'sorted';
+                else if (highlights.swap && highlights.swap.includes(i)) cls = 'swapping';
+                else if (highlights.cmp && highlights.cmp.includes(i)) cls = 'comparing';
+                return `<div class="viz-bar-col"><div class="viz-bar ${cls}" style="height:${val}%"></div><span class="viz-num">${val}</span></div>`;
+            }).join('');
+        }
+
+        function vizStepDelay() {
+            const speedEl = document.getElementById('vizSpeed');
+            return new Promise(res => setTimeout(res, Math.max(15, 240 - (speedEl ? parseInt(speedEl.value, 10) : 75))));
+        }
+
+        async function runVisualizer() {
+            if (vizRunning) return;
+            vizRunning = true; vizAbort = false; vizComparisons = 0; vizSwaps = 0;
+            const btn = document.getElementById('vizRunBtn');
+            if (btn) btn.disabled = true;
+            updateVizMetrics('Sorting...');
+
+            const algo = document.getElementById('vizAlgo').value;
+            const sorted = new Set();
+            const checkAbort = () => { if (vizAbort) throw new Error('aborted'); };
+
+            try {
+                if (algo === 'bubble') {
+                    for (let i = 0; i < vizArray.length; i++) {
+                        for (let j = 0; j < vizArray.length - i - 1; j++) {
+                            checkAbort(); vizComparisons++; renderVizBars({ cmp: [j, j + 1], sorted }); updateVizMetrics(); await vizStepDelay();
+                            if (vizArray[j] > vizArray[j + 1]) {
+                                [vizArray[j], vizArray[j + 1]] = [vizArray[j + 1], vizArray[j]];
+                                vizSwaps++; renderVizBars({ swap: [j, j + 1], sorted }); updateVizMetrics(); await vizStepDelay();
+                            }
+                        }
+                        sorted.add(vizArray.length - 1 - i);
+                    }
+                } else if (algo === 'selection') {
+                    for (let i = 0; i < vizArray.length; i++) {
+                        let minIdx = i;
+                        for (let j = i + 1; j < vizArray.length; j++) {
+                            checkAbort(); vizComparisons++; renderVizBars({ cmp: [minIdx, j], sorted }); updateVizMetrics(); await vizStepDelay();
+                            if (vizArray[j] < vizArray[minIdx]) minIdx = j;
+                        }
+                        if (minIdx !== i) {
+                            [vizArray[i], vizArray[minIdx]] = [vizArray[minIdx], vizArray[i]];
+                            vizSwaps++; renderVizBars({ swap: [i, minIdx], sorted }); updateVizMetrics(); await vizStepDelay();
+                        }
+                        sorted.add(i);
+                    }
+                } else if (algo === 'insertion') {
+                    sorted.add(0);
+                    for (let i = 1; i < vizArray.length; i++) {
+                        let key = vizArray[i], j = i - 1;
+                        while (j >= 0 && vizArray[j] > key) {
+                            checkAbort(); vizComparisons++; vizArray[j + 1] = vizArray[j]; vizSwaps++;
+                            renderVizBars({ swap: [j, j + 1], sorted }); updateVizMetrics(); await vizStepDelay(); j--;
+                        }
+                        vizComparisons++; vizArray[j + 1] = key; sorted.add(i);
+                    }
+                } else if (algo === 'quick') {
+                    async function qs(lo, hi) {
+                        if (lo >= hi) { if (lo === hi) sorted.add(lo); return; }
+                        let pivot = vizArray[hi], i = lo;
+                        for (let j = lo; j < hi; j++) {
+                            checkAbort(); vizComparisons++; renderVizBars({ cmp: [j, hi], sorted }); updateVizMetrics(); await vizStepDelay();
+                            if (vizArray[j] < pivot) {
+                                [vizArray[i], vizArray[j]] = [vizArray[j], vizArray[i]];
+                                vizSwaps++; renderVizBars({ swap: [i, j], sorted }); updateVizMetrics(); await vizStepDelay(); i++;
+                            }
+                        }
+                        [vizArray[i], vizArray[hi]] = [vizArray[hi], vizArray[i]];
+                        vizSwaps++; sorted.add(i);
+                        await qs(lo, i - 1); await qs(i + 1, hi);
+                    }
+                    await qs(0, vizArray.length - 1);
+                } else if (algo === 'merge') {
+                    async function ms(l, r) {
+                        if (l >= r) return;
+                        const m = Math.floor((l + r) / 2);
+                        await ms(l, m); await ms(m + 1, r);
+                        const left = vizArray.slice(l, m + 1), right = vizArray.slice(m + 1, r + 1);
+                        let i = 0, j = 0, k = l;
+                        while (i < left.length && j < right.length) {
+                            checkAbort(); vizComparisons++;
+                            vizArray[k] = left[i] <= right[j] ? left[i++] : right[j++];
+                            vizSwaps++; renderVizBars({ swap: [k], sorted }); updateVizMetrics(); await vizStepDelay(); k++;
+                        }
+                        while (i < left.length) { checkAbort(); vizArray[k++] = left[i++]; vizSwaps++; renderVizBars({ swap: [k - 1], sorted }); await vizStepDelay(); }
+                        while (j < right.length) { checkAbort(); vizArray[k++] = right[j++]; vizSwaps++; renderVizBars({ swap: [k - 1], sorted }); await vizStepDelay(); }
+                    }
+                    await ms(0, vizArray.length - 1);
+                }
+                for (let i = 0; i < vizArray.length; i++) sorted.add(i);
+                renderVizBars({ sorted }); updateVizMetrics('Sorted ✓');
+            } catch (_) {
+            } finally {
+                vizRunning = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        /* =================================================================
+         * GLOBAL SEARCH (TOPICS + NOTES + SIMULATORS)
+         * ================================================================= */
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!query) {
+                currentView = 'dashboard'; renderSidebar(); renderDashboard(); return;
+            }
+
+            currentView = 'search';
+            setHeading('Instant Search', `Results for "${query}"`);
+
+            const topicResults = [];
+            activeConfig.syllabusData.forEach(unit => {
+                unit.topics.forEach(topic => {
+                    const notesText = (topic.notesUrl || '').toLowerCase();
+                    if (topic.name.toLowerCase().includes(query) || unit.title.toLowerCase().includes(query) || notesText.includes(query)) {
+                        topicResults.push({ ...topic, unitTitle: unit.title, unitId: unit.id });
+                    }
+                });
+            });
+
+            const simResults = activeConfig.simulatorData.filter(s =>
+                s.title.toLowerCase().includes(query) ||
+                s.category.toLowerCase().includes(query) ||
+                s.desc.toLowerCase().includes(query)
+            );
+
+            let html = `
+                <div class="back-nav">
+                    <button class="btn-back" onclick="setView('dashboard')">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Clear Search
+                    </button>
+                    <span style="font-size:0.85rem;color:var(--text-muted);">${topicResults.length} topics • ${simResults.length} simulators found</span>
+                </div>
+            `;
+
+            if (topicResults.length === 0 && simResults.length === 0) {
+                html += `
+                    <div class="card" style="text-align:center;padding:48px 20px;">
+                        <p style="font-size:1.05rem;font-weight:700;color:var(--text-head);margin-bottom:6px;">No matching topics or simulators</p>
+                        <p style="font-size:0.88rem;color:var(--text-muted);">Try searching for "Merge Sort", "Dynamic Programming", "Master", or "NP-Complete".</p>
+                    </div>
+                `;
+            } else {
+                if (topicResults.length > 0) {
+                    html += `
+                        <div class="section-row">
+                            <div class="section-title-group">
+                                <h3 class="section-header">Matching Syllabus Topics</h3>
+                                <span class="section-count">${topicResults.length}</span>
+                            </div>
+                        </div>
+                        <div class="card" style="margin-bottom:28px;">
+                            <ul class="topic-list">
+                                ${topicResults.map((t, i) => renderTopicRow(t, null, t.unitTitle, t.unitId, i)).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+                if (simResults.length > 0) {
+                    html += `
+                        <div class="section-row">
+                            <div class="section-title-group">
+                                <h3 class="section-header">Matching Interactive Simulators</h3>
+                                <span class="section-count">${simResults.length}</span>
+                            </div>
+                        </div>
+                        <div class="units-grid">
+                            ${simResults.map((s, i) => renderSimulatorCard(s, i)).join('')}
+                        </div>
+                    `;
+                }
+            }
+
+            document.getElementById('contentArea').innerHTML = html;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const activeTag = document.activeElement.tagName;
+            if ((e.key === '/' && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+                e.preventDefault(); document.getElementById('searchInput').focus();
+            }
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                if (isAdmin) openFacultyStudio('topics'); else openLoginModal();
+            }
+        });
+
+        /* =================================================================
+         * INITIALIZATION
+         * ================================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            baseHtmlTemplate = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const savedTheme = localStorage.getItem('aoa_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.body.classList.add('dark-mode');
+            }
+            applyCourseMeta();
+            updateThemeIcon();
+            renderSidebar();
+            renderDashboard();
+        });
+    </script>
+</body>
+</html>
