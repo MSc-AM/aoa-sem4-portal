@@ -109,18 +109,6 @@
         /* ================================================================
          * KEYFRAME ANIMATIONS & AMBIENT AURORA CANVAS
          * ================================================================ */
-        @keyframes auroraFloat1 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(45px, 30px) scale(1.1); }
-        }
-        @keyframes auroraFloat2 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(-40px, -35px) scale(1.12); }
-        }
-        @keyframes auroraFloat3 {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(30px, -25px) scale(1.08); }
-        }
         @keyframes cardEnter {
             from { opacity: 0; transform: translateY(18px) scale(0.985); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -172,7 +160,6 @@
             position: relative;
         }
 
-        /* Lightweight GPU-free ambient color glow (zero blur filter cost during scroll) */
         .ambient-bg {
             position: fixed;
             inset: 0;
@@ -622,7 +609,6 @@
             margin-bottom: 40px;
         }
 
-        /* Per-unit rich color themes */
         .theme-0 { --u-a: #3b82f6; --u-b: #06b6d4; --u-soft: rgba(59, 130, 246, 0.13); --u-glow: rgba(6, 182, 212, 0.24); }
         .theme-1 { --u-a: #10b981; --u-b: #14b8a6; --u-soft: rgba(16, 185, 129, 0.13); --u-glow: rgba(20, 184, 166, 0.24); }
         .theme-2 { --u-a: #8b5cf6; --u-b: #d946ef; --u-soft: rgba(139, 92, 246, 0.13); --u-glow: rgba(217, 70, 239, 0.24); }
@@ -669,21 +655,6 @@
         .unit-notes-count { font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; color: var(--text-muted); }
         .unit-card h3 { font-size: 1.14rem; font-weight: 800; color: var(--text-head); margin-bottom: 6px; letter-spacing: -0.015em; position: relative; z-index: 1; }
         .unit-desc { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 16px; position: relative; z-index: 1; }
-
-        .topic-preview-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; position: relative; z-index: 1; }
-        .mini-chip {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text-main);
-            background: var(--bg-surface-2);
-            border: 1px solid var(--border);
-            padding: 3px 9px;
-            border-radius: 7px;
-            max-width: 150px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
 
         .progress-bar-bg {
             height: 9px;
@@ -875,7 +846,6 @@
 
         .topic-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
 
-        /* Dual Notes Buttons: View Notes + Download Notes */
         .btn-notes-view {
             display: inline-flex;
             align-items: center;
@@ -1019,6 +989,7 @@
         .btn-solid:hover { transform: translateY(-2px); filter: brightness(1.06); }
         .btn-solid:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         .btn-solid.success { background: linear-gradient(135deg, #059669, #14b8a6); box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.45); }
+        .btn-solid.dark { background: linear-gradient(135deg, #0f172a, #334155); box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.45); }
 
         .btn-outline {
             display: inline-flex;
@@ -1084,12 +1055,40 @@
             padding: 16px 18px;
             box-shadow: var(--shadow-lg);
             z-index: 900;
-            width: 364px;
+            width: 372px;
             animation: slideUpDock 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .admin-dock.visible { display: block; }
-        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 800; color: var(--text-head); font-size: 0.96rem; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; color: var(--text-head); font-size: 0.96rem; }
         .admin-dock-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+        .gh-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 99px;
+        }
+        .gh-status-pill.connected { background: var(--success-soft); color: var(--success); }
+        .gh-status-pill.disconnected { background: var(--warning-soft); color: var(--warning); }
+
+        .upload-box {
+            border: 1.5px dashed var(--accent);
+            background: var(--accent-soft);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .upload-box-info { font-size: 0.8rem; color: var(--text-head); flex: 1; min-width: 180px; }
+        .upload-box-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
 
         .modal-overlay {
             position: fixed;
@@ -1119,7 +1118,7 @@
             max-height: 90vh;
             overflow-y: auto;
         }
-        .modal-box.studio-box { max-width: 890px; text-align: left; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .modal-box.studio-box { max-width: 920px; text-align: left; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
         .modal-box.sim-viewer-box { max-width: 1120px; height: 86vh; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 
         .studio-head {
@@ -1219,12 +1218,22 @@
             transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             display: flex; align-items: center; gap: 9px;
             font-size: 0.87rem; font-weight: 600;
+            max-width: 92vw;
         }
         .toast.show { transform: translateX(-50%) translateY(0); }
 
-        /* ================================================================
-         * RESPONSIVE DESIGN
-         * ================================================================ */
+        .info-callout {
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(79, 70, 229, 0.22);
+            font-size: 0.82rem;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            line-height: 1.55;
+        }
+        .info-callout strong { color: var(--text-head); }
+
         @media (max-width: 1120px) {
             .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .playground-grid { grid-template-columns: 1fr; }
@@ -1251,9 +1260,7 @@
 </head>
 <body>
 
-    <!-- Ambient Color Canvas -->
     <div class="ambient-bg" aria-hidden="true"></div>
-
     <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
 
     <!-- Secret Floating Faculty Admin Dock -->
@@ -1262,14 +1269,15 @@
             <span>🎓 Faculty Admin Active</span>
             <button onclick="toggleAdminMode()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.1rem;" title="Exit Admin Mode">✕</button>
         </div>
-        <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;">
-            Add/edit topics, attach Google Drive Notes links, upload <code>.html</code> simulators, and export your updated site for GitHub.
+        <div id="dockGhBadge" style="margin-bottom:8px;"></div>
+        <p style="font-size:0.79rem; color:var(--text-muted); line-height:1.45;">
+            Upload PDFs directly to GitHub, edit topics, and publish your live <code>index.html</code> with one click.
         </p>
         <div class="admin-dock-actions">
             <button class="btn-solid" style="justify-content:center;" onclick="openFacultyStudio('topics')">⚙ Faculty Studio</button>
-            <button class="btn-solid success" style="justify-content:center;" onclick="downloadUpdatedHtml()">⬇ Export Site</button>
-            <button class="btn-outline" style="justify-content:center;" onclick="openFacultyStudio('simulators')">+ Simulator</button>
-            <button class="btn-outline" style="justify-content:center;" onclick="copyConfigCode()">📋 Copy Config</button>
+            <button class="btn-solid success" style="justify-content:center;" onclick="publishIndexToGitHub()">🚀 Push Site</button>
+            <button class="btn-outline" style="justify-content:center;" onclick="openFacultyStudio('github')">🔗 GitHub Setup</button>
+            <button class="btn-outline" style="justify-content:center;" onclick="downloadUpdatedHtml()">⬇ Export HTML</button>
         </div>
     </div>
 
@@ -1277,7 +1285,7 @@
     <div id="loginModal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
         <div class="modal-box">
             <div class="modal-title">Faculty Studio Access</div>
-            <div class="modal-sub">Enter faculty password to manage topics, Notes links, and simulators.</div>
+            <div class="modal-sub">Enter faculty password to manage topics, upload PDFs to GitHub, and publish.</div>
             <input type="password" id="adminPassword" class="modal-input" placeholder="Enter Password" autocomplete="off">
             <div class="modal-btns">
                 <button class="btn-modal btn-secondary" onclick="closeModal()">Cancel</button>
@@ -1292,12 +1300,13 @@
             <div class="studio-head">
                 <div>
                     <div style="font-size:1.08rem;font-weight:800;color:var(--text-head);">🎓 Faculty Course Studio</div>
-                    <div style="font-size:0.78rem;color:var(--text-muted);">Manage syllabus topics, Google Drive Notes (View &amp; Download), uploaded .html simulators &amp; GitHub export</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">Direct PDF upload to GitHub • One-click index.html publishing • Simulators</div>
                 </div>
                 <button class="btn-outline" onclick="closeFacultyStudio()">Close ✕</button>
             </div>
             <div class="studio-tabs">
                 <button class="studio-tab active" id="tabBtn-topics" onclick="switchStudioTab('topics')">Topics &amp; Notes</button>
+                <button class="studio-tab" id="tabBtn-github" onclick="switchStudioTab('github')">GitHub Direct Upload</button>
                 <button class="studio-tab" id="tabBtn-simulators" onclick="switchStudioTab('simulators')">Upload Simulator (.html)</button>
                 <button class="studio-tab" id="tabBtn-settings" onclick="switchStudioTab('settings')">Portal Settings &amp; Export</button>
             </div>
@@ -1305,11 +1314,22 @@
         </div>
     </div>
 
-    <!-- Quick Edit Topic Modal -->
+    <!-- Quick Edit Topic Modal (with Direct GitHub PDF Uploader!) -->
     <div id="topicEditModal" class="modal-overlay" onclick="if(event.target===this) closeTopicEditModal()">
-        <div class="modal-box" style="max-width:500px;text-align:left;">
+        <div class="modal-box" style="max-width:540px;text-align:left;">
             <div class="modal-title" style="text-align:left;font-size:1.12rem;" id="topicEditHeading">Edit Topic</div>
-            <div class="modal-sub" style="text-align:left;margin-bottom:14px;">Paste a Google Drive link or direct PDF URL. Both <strong>View Notes</strong> and <strong>Download</strong> buttons are generated automatically.</div>
+            <div class="modal-sub" style="text-align:left;margin-bottom:14px;">Upload a PDF directly from your computer to GitHub, or paste any existing Drive / PDF URL.</div>
+
+            <!-- Direct PDF Upload to GitHub Box -->
+            <div class="upload-box">
+                <div class="upload-box-info">
+                    <strong>📤 Direct PDF Upload to GitHub</strong>
+                    <div class="upload-box-sub" id="modalUploadStatus">Select a PDF to upload straight into your repository's notes folder.</div>
+                </div>
+                <input type="file" id="modalPdfFileInput" accept="application/pdf,.pdf" style="display:none;" onchange="handleModalPdfUpload(this.files[0])">
+                <button type="button" class="btn-solid dark" id="modalPdfUploadBtn" onclick="triggerModalPdfPicker()">Choose PDF</button>
+            </div>
+
             <div class="form-field" style="margin-bottom:12px;">
                 <label class="form-label" for="editTopicName">Topic Title</label>
                 <input type="text" id="editTopicName" class="field-input" placeholder="e.g., Merge Sort">
@@ -1319,11 +1339,11 @@
                 <select id="editTopicUnit" class="field-input"></select>
             </div>
             <div class="form-field" style="margin-bottom:12px;">
-                <label class="form-label" for="editTopicNotes">Notes Link (Google Drive share link / PDF URL)</label>
-                <input type="url" id="editTopicNotes" class="field-input" placeholder="https://drive.google.com/file/d/.../view">
+                <label class="form-label" for="editTopicNotes">Notes Link (auto-filled after GitHub upload, or paste Drive/PDF URL)</label>
+                <input type="url" id="editTopicNotes" class="field-input" placeholder="https://raw.githubusercontent.com/... or Google Drive link">
             </div>
             <div class="form-field" style="margin-bottom:12px;">
-                <label class="form-label" for="editTopicDownload">Custom Download Link (Optional — auto-detected for Drive)</label>
+                <label class="form-label" for="editTopicDownload">Custom Download Link (Optional — auto-detected)</label>
                 <input type="url" id="editTopicDownload" class="field-input" placeholder="Leave blank to auto-generate from Notes link">
             </div>
             <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:700;color:var(--text-head);margin-bottom:18px;cursor:pointer;">
@@ -1783,6 +1803,7 @@
          * STATE & DRAFT PERSISTENCE
          * ================================================================= */
         const DRAFT_KEY = 'aoa_faculty_draft_v3';
+        const GH_KEY = 'aoa_github_creds_local_v1'; // Stored ONLY in browser localStorage, NEVER exported!
         const UNIT_DOT_COLORS = ['#3b82f6', '#10b981', '#a855f7', '#f59e0b', '#f43f5e'];
         let baseHtmlTemplate = '';
 
@@ -1806,6 +1827,7 @@
         let editingTopicCtx = null;
         let pendingUploadedHtml = '';
         let pendingUploadedFilename = '';
+        let pendingNewTopicPdf = null;
         let activeViewerSim = null;
 
         let vizArray = [];
@@ -1814,11 +1836,323 @@
         let vizComparisons = 0;
         let vizSwaps = 0;
 
+        /* =================================================================
+         * GITHUB DIRECT UPLOAD ENGINE (PDFs + index.html Publishing)
+         * ================================================================= */
+        function getGhConfig() {
+            try {
+                const raw = localStorage.getItem(GH_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (_) {}
+            return {
+                owner: '',
+                repo: '',
+                branch: 'main',
+                notesFolder: 'notes',
+                token: '',
+                indexPath: 'index.html'
+            };
+        }
+
+        function saveGhConfigObj(cfg) {
+            localStorage.setItem(GH_KEY, JSON.stringify(cfg));
+            updateDockGhBadge();
+        }
+
+        function isGhConfigured() {
+            const c = getGhConfig();
+            return Boolean(c.owner.trim() && c.repo.trim() && c.token.trim());
+        }
+
+        function updateDockGhBadge() {
+            const el = document.getElementById('dockGhBadge');
+            if (!el) return;
+            if (isGhConfigured()) {
+                const c = getGhConfig();
+                el.innerHTML = `<span class="gh-status-pill connected">● GitHub: ${escapeHtml(c.owner)}/${escapeHtml(c.repo)}</span>`;
+            } else {
+                el.innerHTML = `<span class="gh-status-pill disconnected">○ GitHub not connected (click Setup)</span>`;
+            }
+        }
+
+        function sanitizeFileName(name) {
+            return String(name || 'lecture-notes.pdf')
+                .toLowerCase()
+                .replace(/[^a-z0-9.\-_]+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const result = String(reader.result || '');
+                    const base64 = result.includes(',') ? result.split(',')[1] : result;
+                    resolve(base64);
+                };
+                reader.onerror = () => reject(new Error('Could not read file.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function stringToBase64Utf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            const chunkSize = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(binary);
+        }
+
+        function normalizeFolder(folder) {
+            return String(folder || 'notes').trim().replace(/^\/+|\/+$/g, '');
+        }
+
+        async function githubApiGetSha(owner, repo, filePath, branch, token) {
+            const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
+            const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`;
+            const res = await fetch(url, {
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github+json'
+                }
+            });
+            if (res.status === 404) return null;
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(err.message || `GitHub error (${res.status})`);
+            }
+            const data = await res.json();
+            return data.sha || null;
+        }
+
+        async function githubApiPutFile({ filePath, base64Content, commitMessage }) {
+            const cfg = getGhConfig();
+            if (!cfg.owner.trim() || !cfg.repo.trim() || !cfg.token.trim()) {
+                throw new Error('Please configure GitHub Owner, Repo, and Token first.');
+            }
+            const branch = (cfg.branch || 'main').trim();
+            const owner = cfg.owner.trim();
+            const repo = cfg.repo.trim();
+            const token = cfg.token.trim();
+
+            const existingSha = await githubApiGetSha(owner, repo, filePath, branch, token);
+            const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
+            const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+
+            const body = {
+                message: commitMessage,
+                content: base64Content,
+                branch: branch
+            };
+            if (existingSha) body.sha = existingSha;
+
+            const res = await fetch(url, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github+json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(body)
+            });
+
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(err.message || `Upload failed (${res.status})`);
+            }
+            return res.json();
+        }
+
+        function buildGitHubPagesUrl(cfg, filePath) {
+            const owner = cfg.owner.trim().toLowerCase();
+            const repo = cfg.repo.trim();
+            const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
+            if (repo.toLowerCase() === `${owner}.github.io`) {
+                return `https://${owner}.github.io/${encodedPath}`;
+            }
+            return `https://${owner}.github.io/${encodeURIComponent(repo)}/${encodedPath}`;
+        }
+
+        function buildGitHubRawUrl(cfg, filePath) {
+            const owner = cfg.owner.trim();
+            const repo = cfg.repo.trim();
+            const branch = (cfg.branch || 'main').trim();
+            const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
+            return `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${encodedPath}`;
+        }
+
+        async function uploadPdfToGitHub(file, topicNameHint = '') {
+            const cfg = getGhConfig();
+            const folder = normalizeFolder(cfg.notesFolder || 'notes');
+            const safeName = sanitizeFileName(file.name);
+            const finalName = safeName.endsWith('.pdf') ? safeName : `${safeName}.pdf`;
+            const filePath = folder ? `${folder}/${finalName}` : finalName;
+
+            const base64Content = await fileToBase64(file);
+            await githubApiPutFile({
+                filePath,
+                base64Content,
+                commitMessage: `Upload PDF notes: ${topicNameHint || finalName}`
+            });
+
+            const pagesUrl = buildGitHubPagesUrl(cfg, filePath);
+            const rawUrl = buildGitHubRawUrl(cfg, filePath);
+            return { filePath, viewUrl: pagesUrl, downloadUrl: rawUrl };
+        }
+
+        async function testGitHubConnection() {
+            const cfg = readGhFormValues();
+            saveGhConfigObj(cfg);
+            const statusEl = document.getElementById('ghTestStatus');
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                if (statusEl) statusEl.textContent = '⚠ Enter Owner, Repo, and Personal Access Token.';
+                return;
+            }
+            if (statusEl) statusEl.textContent = '⏳ Checking GitHub repository...';
+            try {
+                const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, {
+                    headers: {
+                        'Authorization': `Bearer ${cfg.token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.message || `HTTP ${res.status}`);
+                }
+                const data = await res.json();
+                const canPush = data.permissions?.push;
+                if (statusEl) {
+                    statusEl.textContent = canPush
+                        ? `✓ Connected to ${data.full_name} (Push access confirmed)`
+                        : `✓ Connected to ${data.full_name} (Make sure token has Contents: Read & Write)`;
+                }
+                showToast('GitHub connected successfully!');
+            } catch (err) {
+                if (statusEl) statusEl.textContent = `✕ Failed: ${err.message}`;
+                showToast('GitHub connection failed');
+            }
+        }
+
+        function readGhFormValues() {
+            return {
+                owner: (document.getElementById('ghOwner')?.value || '').trim(),
+                repo: (document.getElementById('ghRepo')?.value || '').trim(),
+                branch: (document.getElementById('ghBranch')?.value || 'main').trim(),
+                notesFolder: normalizeFolder(document.getElementById('ghFolder')?.value || 'notes'),
+                indexPath: (document.getElementById('ghIndexPath')?.value || 'index.html').trim(),
+                token: (document.getElementById('ghToken')?.value || '').trim()
+            };
+        }
+
+        function saveGhSettingsFromForm() {
+            const cfg = readGhFormValues();
+            saveGhConfigObj(cfg);
+            const statusEl = document.getElementById('ghTestStatus');
+            if (statusEl) statusEl.textContent = '✓ Saved locally in this browser (never exported to index.html).';
+            showToast('GitHub settings saved locally!');
+        }
+
+        function clearGhTokenFromBrowser() {
+            localStorage.removeItem(GH_KEY);
+            updateDockGhBadge();
+            if (currentStudioTab === 'github') renderStudioBody();
+            showToast('GitHub token cleared from browser');
+        }
+
+        function buildUpdatedHtmlString() {
+            if (!baseHtmlTemplate) throw new Error('Base template unavailable; please export manually.');
+            const markerRegex = /\/\*__CONFIG_START__\*\/[\s\S]*?\/\*__CONFIG_END__\*\//;
+            if (!markerRegex.test(baseHtmlTemplate)) throw new Error('Config markers not found in HTML.');
+            const replacement = `/*__CONFIG_START__*/\n        ${buildSafeConfigLiteral()}\n        /*__CONFIG_END__*/`;
+            return baseHtmlTemplate.replace(markerRegex, () => replacement);
+        }
+
+        async function publishIndexToGitHub() {
+            if (!isGhConfigured()) {
+                openFacultyStudio('github');
+                showToast('Connect your GitHub repository first');
+                return;
+            }
+            const cfg = getGhConfig();
+            const indexPath = (cfg.indexPath || 'index.html').trim();
+            try {
+                // Auto-update lastUpdated badge
+                const nowStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+                activeConfig.meta.lastUpdated = nowStr;
+                persistFacultyDraft();
+                applyCourseMeta();
+
+                showToast('⏳ Publishing index.html to GitHub...');
+                const finalHtml = buildUpdatedHtmlString();
+                const base64Content = stringToBase64Utf8(finalHtml);
+
+                await githubApiPutFile({
+                    filePath: indexPath,
+                    base64Content,
+                    commitMessage: `Update course portal (${nowStr})`
+                });
+
+                showToast('🚀 Published live to GitHub!');
+            } catch (err) {
+                showToast(`Publish failed: ${err.message}`);
+            }
+        }
+
+        function triggerModalPdfPicker() {
+            if (!isGhConfigured()) {
+                closeTopicEditModal();
+                openFacultyStudio('github');
+                showToast('Set up GitHub credentials once to enable direct PDF uploads');
+                return;
+            }
+            document.getElementById('modalPdfFileInput').click();
+        }
+
+        async function handleModalPdfUpload(file) {
+            if (!file) return;
+            const statusEl = document.getElementById('modalUploadStatus');
+            const btnEl = document.getElementById('modalPdfUploadBtn');
+            const topicHint = document.getElementById('editTopicName').value.trim();
+
+            btnEl.disabled = true;
+            btnEl.textContent = 'Uploading...';
+            statusEl.textContent = `⏳ Uploading "${file.name}" directly to GitHub...`;
+
+            try {
+                const res = await uploadPdfToGitHub(file, topicHint);
+                document.getElementById('editTopicNotes').value = res.viewUrl;
+                document.getElementById('editTopicDownload').value = res.downloadUrl;
+                if (!topicHint) {
+                    document.getElementById('editTopicName').value = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+                }
+                statusEl.textContent = `✓ Uploaded to ${res.filePath}! Click "Save Topic" and then "Push Site".`;
+                showToast('PDF uploaded directly to GitHub!');
+            } catch (err) {
+                statusEl.textContent = `✕ Upload error: ${err.message}`;
+                showToast('PDF upload failed');
+            } finally {
+                btnEl.disabled = false;
+                btnEl.textContent = 'Choose PDF';
+                document.getElementById('modalPdfFileInput').value = '';
+            }
+        }
+
+        function handleStudioNewTopicPdf(file) {
+            if (!file) return;
+            pendingNewTopicPdf = file;
+            const lbl = document.getElementById('newTopicPdfLabel');
+            if (lbl) lbl.textContent = `✓ Ready: ${file.name} (will upload to GitHub when added)`;
+        }
+
         function persistFacultyDraft() {
             try {
                 localStorage.setItem(DRAFT_KEY, JSON.stringify(activeConfig));
             } catch (_) {
-                showToast('Storage warning: simulator file is large; export index.html to save.');
+                showToast('Storage warning: simulator file is large; push/export index.html to save.');
             }
         }
 
@@ -1843,7 +2177,6 @@
             let autoDownloadUrl = raw;
             let isDirectFile = true;
 
-            // Google Drive File URL patterns: /file/d/<ID>/..., ?id=<ID>
             const driveFileMatch = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
                                    raw.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
             if (driveFileMatch) {
@@ -1852,7 +2185,6 @@
                 autoDownloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
                 isDirectFile = false;
             } else {
-                // Google Docs / Slides / Sheets export as PDF
                 const gdocMatch = raw.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([a-zA-Z0-9_-]+)/i);
                 if (gdocMatch) {
                     const kind = gdocMatch[1].toLowerCase();
@@ -1880,7 +2212,7 @@
             document.getElementById('toastMsg').textContent = msg;
             toast.classList.add('show');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+            window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
         }
 
         function escapeHtml(str) {
@@ -1985,6 +2317,7 @@
         function toggleAdminMode(force) {
             isAdmin = typeof force === 'boolean' ? force : !isAdmin;
             document.getElementById('adminDock').classList.toggle('visible', isAdmin);
+            updateDockGhBadge();
             refreshCurrentView();
         }
 
@@ -2017,7 +2350,7 @@
 
         function switchStudioTab(tab) {
             currentStudioTab = tab;
-            ['topics', 'simulators', 'settings'].forEach(t => {
+            ['topics', 'github', 'simulators', 'settings'].forEach(t => {
                 document.getElementById(`tabBtn-${t}`).classList.toggle('active', t === tab);
             });
             renderStudioBody();
@@ -2039,29 +2372,37 @@
                         </div>
                         ${unit ? `
                         <div class="control-group">
-                            <button class="btn-outline" onclick="markUnitTaught('${unit.id}', true)">✓ Mark Unit Taught</button>
-                            <button class="btn-outline" onclick="markUnitTaught('${unit.id}', false)">Clear Unit</button>
+                            <button class="btn-solid success" onclick="publishIndexToGitHub()">🚀 Push Site to GitHub</button>
+                            <button class="btn-outline" onclick="markUnitTaught('${unit.id}', true)">✓ Mark All Taught</button>
                         </div>` : ''}
                     </div>
 
                     <div class="card" style="padding:16px;margin-bottom:18px;background:var(--bg-surface-2);">
-                        <div style="font-size:0.86rem;font-weight:800;color:var(--text-head);margin-bottom:10px;">+ Add New Topic &amp; Google Drive Notes Link</div>
+                        <div style="font-size:0.86rem;font-weight:800;color:var(--text-head);margin-bottom:10px;">+ Add New Topic &amp; Upload PDF Directly to GitHub</div>
                         <div class="form-grid" style="margin-bottom:10px;">
                             <div class="form-field">
                                 <label class="form-label" for="newTopicTitle">Topic Name</label>
                                 <input id="newTopicTitle" type="text" class="field-input" placeholder="e.g., Strassen's Matrix Multiplication">
                             </div>
                             <div class="form-field">
-                                <label class="form-label" for="newTopicNotes">Google Drive Notes / PDF Link (Optional)</label>
-                                <input id="newTopicNotes" type="url" class="field-input" placeholder="https://drive.google.com/file/d/.../view">
+                                <label class="form-label" for="newTopicNotes">Notes URL (optional if uploading PDF below)</label>
+                                <input id="newTopicNotes" type="url" class="field-input" placeholder="Auto-filled from GitHub PDF upload or paste link">
                             </div>
+                        </div>
+                        <div class="upload-box" style="margin-bottom:10px;">
+                            <div class="upload-box-info">
+                                <strong id="newTopicPdfLabel">${pendingNewTopicPdf ? `✓ Ready: ${escapeHtml(pendingNewTopicPdf.name)}` : '📄 Optional: Attach PDF to upload directly to GitHub'}</strong>
+                                <div class="upload-box-sub">${isGhConfigured() ? 'Connected to GitHub — PDF uploads straight to your repo!' : 'Connect GitHub in the "GitHub Direct Upload" tab first.'}</div>
+                            </div>
+                            <input type="file" id="newTopicPdfInput" accept="application/pdf,.pdf" style="display:none;" onchange="handleStudioNewTopicPdf(this.files[0])">
+                            <button type="button" class="btn-outline" onclick="document.getElementById('newTopicPdfInput').click()">Choose PDF</button>
                         </div>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
                             <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;font-weight:700;color:var(--text-head);cursor:pointer;">
                                 <input type="checkbox" id="newTopicTaught" style="width:16px;height:16px;accent-color:var(--success);">
                                 Already taught in class
                             </label>
-                            <button class="btn-solid" onclick="addTopicFromStudio()">+ Add Topic to Unit</button>
+                            <button class="btn-solid" id="addTopicStudioBtn" onclick="addTopicFromStudio()">+ Add Topic (and Upload PDF)</button>
                         </div>
                     </div>
 
@@ -2085,7 +2426,7 @@
                                     </div>
                                     <div class="control-group">
                                         <button class="btn-mini-admin" onclick="toggleTopicTaught('${t.id}'); renderStudioBody();">${isTaught ? 'Unmark' : 'Mark Taught'}</button>
-                                        <button class="btn-mini-admin" onclick="openTopicEditModal('${unit.id}', '${t.id}')">Edit / Notes</button>
+                                        <button class="btn-mini-admin" onclick="openTopicEditModal('${unit.id}', '${t.id}')">📤 PDF / Edit</button>
                                         <button class="btn-mini-admin" onclick="moveTopic('${unit.id}', '${t.id}', -1)" title="Move Up">↑</button>
                                         <button class="btn-mini-admin" onclick="moveTopic('${unit.id}', '${t.id}', 1)" title="Move Down">↓</button>
                                         <button class="btn-mini-admin danger" onclick="deleteTopic('${unit.id}', '${t.id}')">Delete</button>
@@ -2093,6 +2434,65 @@
                                 </div>
                             `;
                         }).join('') : '<p style="font-size:0.85rem;color:var(--text-muted);padding:12px 0;">No topics in this unit yet.</p>'}
+                    </div>
+                `;
+            } else if (currentStudioTab === 'github') {
+                const gh = getGhConfig();
+                body.innerHTML = `
+                    <div class="info-callout">
+                        <strong>🔒 Security First:</strong> Your GitHub Personal Access Token is stored <strong>only in this browser's localStorage</strong>. It is <strong>never</strong> written into <code>index.html</code> or uploaded to GitHub, so students can never see it.<br>
+                        <strong>Token Permission Needed:</strong> GitHub → Settings → Developer settings → Fine-grained tokens → Select your repo → Repository permissions → <strong>Contents: Read and write</strong>.
+                    </div>
+
+                    <div class="card" style="padding:18px;background:var(--bg-surface-2);margin-bottom:18px;">
+                        <div style="font-size:0.9rem;font-weight:800;color:var(--text-head);margin-bottom:12px;">GitHub Repository Connection</div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label class="form-label" for="ghOwner">GitHub Username / Owner</label>
+                                <input id="ghOwner" class="field-input" placeholder="e.g., your-username" value="${escapeHtml(gh.owner)}">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="ghRepo">Repository Name</label>
+                                <input id="ghRepo" class="field-input" placeholder="e.g., aoa-portal" value="${escapeHtml(gh.repo)}">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="ghBranch">Branch</label>
+                                <input id="ghBranch" class="field-input" placeholder="main" value="${escapeHtml(gh.branch || 'main')}">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="ghFolder">PDF Notes Folder in Repo</label>
+                                <input id="ghFolder" class="field-input" placeholder="notes" value="${escapeHtml(gh.notesFolder || 'notes')}">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="ghIndexPath">Site HTML File Path</label>
+                                <input id="ghIndexPath" class="field-input" placeholder="index.html" value="${escapeHtml(gh.indexPath || 'index.html')}">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="ghToken">Personal Access Token (saved locally only)</label>
+                                <input id="ghToken" type="password" class="field-input" placeholder="github_pat_... or ghp_..." value="${escapeHtml(gh.token)}">
+                            </div>
+                        </div>
+
+                        <div id="ghTestStatus" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);margin-bottom:14px;">
+                            ${isGhConfigured() ? '● Saved locally. Click "Test Connection" to verify.' : '○ Not connected yet.'}
+                        </div>
+
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button class="btn-solid" onclick="saveGhSettingsFromForm()">💾 Save Credentials</button>
+                            <button class="btn-outline" onclick="testGitHubConnection()">🔌 Test Connection</button>
+                            <button class="btn-solid success" onclick="publishIndexToGitHub()">🚀 Push Updated index.html</button>
+                            <button class="btn-outline" style="color:var(--danger);" onclick="clearGhTokenFromBrowser()">Forget Token</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding:18px;">
+                        <div style="font-size:0.9rem;font-weight:800;color:var(--text-head);margin-bottom:6px;">How Your New Workflow Works</div>
+                        <ol style="font-size:0.84rem;color:var(--text-muted);padding-left:20px;line-height:1.7;">
+                            <li>Save your repo details &amp; token above (you only do this once per browser).</li>
+                            <li>In <strong>Topics &amp; Notes</strong>, click <strong>📤 PDF / Edit</strong> on any topic and choose a PDF from your computer.</li>
+                            <li>The PDF uploads directly to <code>${escapeHtml(gh.notesFolder || 'notes')}/your-file.pdf</code> on GitHub and auto-fills both <strong>View</strong> and <strong>Download</strong> links!</li>
+                            <li>Click <strong>🚀 Push Site</strong> to commit the updated <code>index.html</code> directly to GitHub — zero copy/paste needed.</li>
+                        </ol>
                     </div>
                 `;
             } else if (currentStudioTab === 'simulators') {
@@ -2217,11 +2617,12 @@
                     <div class="card" style="padding:18px;">
                         <div style="font-size:0.9rem;font-weight:800;color:var(--text-head);margin-bottom:6px;">Publish Changes to GitHub</div>
                         <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:14px;">
-                            Download the updated <code>index.html</code> containing all your topics, Google Drive Notes links, and uploaded simulators, then upload/commit it to your GitHub repository.
+                            Push directly to GitHub in one click, or download the updated <code>index.html</code> as a backup.
                         </p>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                            <button class="btn-solid success" onclick="downloadUpdatedHtml()">⬇ Download Updated index.html</button>
-                            <button class="btn-outline" onclick="copyConfigCode()">📋 Copy COURSE_CONFIG Snippet</button>
+                            <button class="btn-solid success" onclick="publishIndexToGitHub()">🚀 Push Directly to GitHub</button>
+                            <button class="btn-outline" onclick="downloadUpdatedHtml()">⬇ Download index.html</button>
+                            <button class="btn-outline" onclick="copyConfigCode()">📋 Copy Config</button>
                             <button class="btn-outline" onclick="exportJsonBackup()">⬇ Backup JSON</button>
                             <button class="btn-outline" onclick="clearFacultyDraft()" style="color:var(--danger);">↺ Discard Local Draft</button>
                         </div>
@@ -2290,15 +2691,40 @@
             persistFacultyDraft(); renderSidebar(); refreshCurrentView(); renderStudioBody();
         }
 
-        function addTopicFromStudio() {
-            const name = document.getElementById('newTopicTitle').value.trim();
-            const notesUrl = document.getElementById('newTopicNotes').value.trim();
+        async function addTopicFromStudio() {
+            const nameInput = document.getElementById('newTopicTitle');
+            const name = nameInput.value.trim();
+            let notesUrl = document.getElementById('newTopicNotes').value.trim();
+            let downloadUrl = '';
             const taught = document.getElementById('newTopicTaught').checked;
+
             if (!name) { showToast('Enter a topic name first'); return; }
             const unit = activeConfig.syllabusData.find(u => u.id === studioSelectedUnitId);
             if (!unit) return;
+
+            const btn = document.getElementById('addTopicStudioBtn');
+            if (pendingNewTopicPdf) {
+                if (!isGhConfigured()) {
+                    switchStudioTab('github');
+                    showToast('Connect GitHub first to upload PDFs');
+                    return;
+                }
+                if (btn) { btn.disabled = true; btn.textContent = 'Uploading PDF...'; }
+                try {
+                    const res = await uploadPdfToGitHub(pendingNewTopicPdf, name);
+                    notesUrl = res.viewUrl;
+                    downloadUrl = res.downloadUrl;
+                    pendingNewTopicPdf = null;
+                    showToast('PDF uploaded directly to GitHub!');
+                } catch (err) {
+                    if (btn) { btn.disabled = false; btn.textContent = '+ Add Topic (and Upload PDF)'; }
+                    showToast(`Upload failed: ${err.message}`);
+                    return;
+                }
+            }
+
             const id = 't-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-            unit.topics.push({ id, name, notesUrl, downloadUrl: '' });
+            unit.topics.push({ id, name, notesUrl, downloadUrl });
             if (taught) activeConfig.officialProgress.push(id);
             persistFacultyDraft(); renderSidebar(); refreshCurrentView(); renderStudioBody();
             showToast(`Added "${name}"`);
@@ -2333,15 +2759,22 @@
             unitSelect.innerHTML = activeConfig.syllabusData.map(u => `<option value="${u.id}">${escapeHtml(u.title)}</option>`).join('');
             unitSelect.value = unitId;
 
+            const statusEl = document.getElementById('modalUploadStatus');
+            if (statusEl) {
+                statusEl.textContent = isGhConfigured()
+                    ? 'Ready — uploads directly to your GitHub repo notes folder.'
+                    : 'Not connected yet — click "Choose PDF" to set up GitHub.';
+            }
+
             if (topicId) {
                 const found = getTopicById(topicId);
-                document.getElementById('topicEditHeading').textContent = 'Edit Topic & Notes';
+                document.getElementById('topicEditHeading').textContent = 'Edit Topic & Upload PDF';
                 document.getElementById('editTopicName').value = found.topic.name;
                 document.getElementById('editTopicNotes').value = found.topic.notesUrl || '';
                 document.getElementById('editTopicDownload').value = found.topic.downloadUrl || '';
                 document.getElementById('editTopicTaught').checked = activeConfig.officialProgress.includes(topicId);
             } else {
-                document.getElementById('topicEditHeading').textContent = 'Add Topic & Notes';
+                document.getElementById('topicEditHeading').textContent = 'Add Topic & Upload PDF';
                 document.getElementById('editTopicName').value = '';
                 document.getElementById('editTopicNotes').value = '';
                 document.getElementById('editTopicDownload').value = '';
@@ -2385,7 +2818,7 @@
             closeTopicEditModal();
             persistFacultyDraft(); renderSidebar(); refreshCurrentView();
             if (document.getElementById('studioModal').classList.contains('active')) renderStudioBody();
-            showToast('Topic updated');
+            showToast('Topic updated — click "Push Site" to make live!');
         }
 
         function addSimulatorFromStudio() {
@@ -2456,18 +2889,18 @@
         }
 
         function downloadUpdatedHtml() {
-            if (!baseHtmlTemplate) { showToast('Base template unavailable; use Copy Config.'); return; }
-            const markerRegex = /\/\*__CONFIG_START__\*\/[\s\S]*?\/\*__CONFIG_END__\*\//;
-            if (!markerRegex.test(baseHtmlTemplate)) { showToast('Config markers not found.'); return; }
-            const replacement = `/*__CONFIG_START__*/\n        ${buildSafeConfigLiteral()}\n        /*__CONFIG_END__*/`;
-            const finalHtml = baseHtmlTemplate.replace(markerRegex, () => replacement);
-            const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = 'index.html';
-            document.body.appendChild(a); a.click(); a.remove();
-            URL.revokeObjectURL(url);
-            showToast('Downloaded updated index.html for GitHub!');
+            try {
+                const finalHtml = buildUpdatedHtmlString();
+                const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'index.html';
+                document.body.appendChild(a); a.click(); a.remove();
+                URL.revokeObjectURL(url);
+                showToast('Downloaded updated index.html for GitHub!');
+            } catch (err) {
+                showToast(err.message);
+            }
         }
 
         function exportJsonBackup() {
@@ -2604,7 +3037,7 @@
         }
 
         /* =================================================================
-         * DASHBOARD RENDER (NO WELCOME BANNER — COLORFUL & ANIMATED)
+         * DASHBOARD RENDER
          * ================================================================= */
         function renderDashboard() {
             const stats = getProgressStats();
@@ -2677,7 +3110,7 @@
                         <h3 class="section-header">Course Units</h3>
                         <span class="section-count">${activeConfig.syllabusData.length} Units</span>
                     </div>
-                    ${isAdmin ? `<button class="btn-solid" onclick="openFacultyStudio('topics')">⚙ Manage Units &amp; Topics</button>` : ''}
+                    ${isAdmin ? `<button class="btn-solid" onclick="openFacultyStudio('topics')">⚙ Manage Units &amp; PDFs</button>` : ''}
                 </div>
                 <div class="units-grid">
             `;
@@ -2708,7 +3141,6 @@
 
             html += `</div>`;
 
-            // Topic Simulators section on Dashboard
             html += `
                 <div class="section-row">
                     <div class="section-title-group">
@@ -2817,7 +3249,7 @@
         }
 
         /* =================================================================
-         * UNIT DETAIL VIEW (DUAL NOTES: VIEW + DOWNLOAD, NO MARK REVISED)
+         * UNIT DETAIL VIEW
          * ================================================================= */
         function setUnitFilter(filter) { activeUnitFilter = filter; renderUnit(currentView); }
 
@@ -2844,7 +3276,7 @@
                         Back to Dashboard
                     </button>
                     <div class="control-group">
-                        ${isAdmin ? `<button class="btn-solid" onclick="openTopicEditModal('${unit.id}', null)">+ Add Topic</button>` : ''}
+                        ${isAdmin ? `<button class="btn-solid" onclick="openTopicEditModal('${unit.id}', null)">+ Add Topic / PDF</button>` : ''}
                         <div class="filter-pills">
                             <button class="pill-btn ${activeUnitFilter === 'all' ? 'active' : ''}" onclick="setUnitFilter('all')">All (${unit.topics.length})</button>
                             <button class="pill-btn ${activeUnitFilter === 'notes' ? 'active' : ''}" onclick="setUnitFilter('notes')">Notes Ready (${notesCount})</button>
@@ -2912,7 +3344,7 @@
                     </div>
                     <div class="topic-actions">
                         ${isAdmin && unitId ? `
-                            <button type="button" class="btn-mini-admin" onclick="openTopicEditModal('${unitId}', '${topic.id}')">✎ Edit / Notes</button>
+                            <button type="button" class="btn-mini-admin" onclick="openTopicEditModal('${unitId}', '${topic.id}')">📤 PDF / Edit</button>
                             <button type="button" class="btn-mini-admin danger" onclick="deleteTopic('${unitId}', '${topic.id}')">Delete</button>
                         ` : ''}
                         ${linkedSims.map(s => `
@@ -3184,7 +3616,7 @@
         }
 
         /* =================================================================
-         * GLOBAL SEARCH (TOPICS + NOTES + SIMULATORS)
+         * GLOBAL SEARCH
          * ================================================================= */
         function handleSearch() {
             const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -3284,6 +3716,7 @@
             }
             applyCourseMeta();
             updateThemeIcon();
+            updateDockGhBadge();
             renderSidebar();
             renderDashboard();
         });
