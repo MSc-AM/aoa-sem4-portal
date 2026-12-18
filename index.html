@@ -24,7 +24,7 @@
             --bg-surface: rgba(255, 255, 255, 0.92);
             --bg-surface-solid: #ffffff;
             --bg-surface-2: #f8faff;
-            --bg-glass: rgba(255, 255, 255, 0.78);
+            --bg-glass: rgba(255, 255, 255, 0.95);
 
             --sidebar-bg-1: #090d1f;
             --sidebar-bg-2: #111638;
@@ -72,7 +72,7 @@
             --bg-surface: rgba(14, 21, 42, 0.86);
             --bg-surface-solid: #0e152a;
             --bg-surface-2: rgba(22, 31, 58, 0.85);
-            --bg-glass: rgba(9, 13, 30, 0.78);
+            --bg-glass: rgba(9, 13, 30, 0.95);
 
             --sidebar-bg-1: #040611;
             --sidebar-bg-2: #0d1230;
@@ -159,7 +159,6 @@
          * BASE & SCROLLBAR
          * ================================================================ */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
 
         body {
             font-family: var(--font-sans);
@@ -169,42 +168,29 @@
             display: flex;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
-            transition: background-color 0.35s ease, color 0.35s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
             overflow-x: hidden;
             position: relative;
         }
 
+        /* Lightweight GPU-free ambient color glow (zero blur filter cost during scroll) */
         .ambient-bg {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            overflow: hidden;
+            background-image:
+                radial-gradient(650px circle at 22% 8%, rgba(99, 102, 241, 0.14), transparent 65%),
+                radial-gradient(560px circle at 92% 18%, rgba(6, 182, 212, 0.13), transparent 62%),
+                radial-gradient(620px circle at 84% 88%, rgba(236, 72, 153, 0.12), transparent 65%),
+                radial-gradient(520px circle at 32% 84%, rgba(16, 185, 129, 0.11), transparent 65%);
         }
-        .aurora-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(85px);
-            opacity: 0.24;
-        }
-        body.dark-mode .aurora-orb { opacity: 0.18; }
-        .orb-1 {
-            width: 460px; height: 460px;
-            top: -120px; left: 18%;
-            background: radial-gradient(circle, #6366f1, #06b6d4);
-            animation: auroraFloat1 16s ease-in-out infinite;
-        }
-        .orb-2 {
-            width: 420px; height: 420px;
-            bottom: -110px; right: 6%;
-            background: radial-gradient(circle, #ec4899, #8b5cf6);
-            animation: auroraFloat2 19s ease-in-out infinite;
-        }
-        .orb-3 {
-            width: 340px; height: 340px;
-            top: 42%; right: 28%;
-            background: radial-gradient(circle, #10b981, #3b82f6);
-            animation: auroraFloat3 22s ease-in-out infinite;
+        body.dark-mode .ambient-bg {
+            background-image:
+                radial-gradient(650px circle at 22% 8%, rgba(99, 102, 241, 0.16), transparent 65%),
+                radial-gradient(560px circle at 92% 18%, rgba(34, 211, 238, 0.12), transparent 62%),
+                radial-gradient(620px circle at 84% 88%, rgba(236, 72, 153, 0.12), transparent 65%),
+                radial-gradient(520px circle at 32% 84%, rgba(16, 185, 129, 0.10), transparent 65%);
         }
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -394,8 +380,6 @@
             z-index: 120;
             height: var(--topbar-height);
             background: var(--bg-glass);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
             padding: 0 36px;
             display: flex;
@@ -515,13 +499,12 @@
         }
 
         .card {
-            background: var(--bg-surface);
-            backdrop-filter: blur(12px);
+            background: var(--bg-surface-solid);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
             padding: 22px;
             box-shadow: var(--shadow-sm);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
         }
 
         .anim-stagger {
@@ -728,7 +711,10 @@
             inset: 0;
             width: 45%;
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-            animation: shimmerSweep 2.4s infinite;
+            transform: translateX(-100%);
+        }
+        .unit-card:hover .progress-bar-fill::after {
+            animation: shimmerSweep 1.2s ease-in-out;
         }
 
         .unit-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); position: relative; z-index: 1; }
@@ -1266,12 +1252,8 @@
 </head>
 <body>
 
-    <!-- Animated Aurora Canvas -->
-    <div class="ambient-bg" aria-hidden="true">
-        <div class="aurora-orb orb-1"></div>
-        <div class="aurora-orb orb-2"></div>
-        <div class="aurora-orb orb-3"></div>
-    </div>
+    <!-- Ambient Color Canvas -->
+    <div class="ambient-bg" aria-hidden="true"></div>
 
     <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
 
@@ -2460,8 +2442,6 @@
             activeConfig.syllabusData.forEach((unit, idx) => {
                 const uProg = calculateUnitProgress(unit.id);
                 const notesCount = unit.topics.filter(t => t.notesUrl && t.notesUrl.trim() && t.notesUrl !== '#').length;
-                const previewTopics = unit.topics.slice(0, 3).map(t => `<span class="mini-chip">${escapeHtml(t.name)}</span>`).join('');
-                const moreCount = Math.max(0, unit.topics.length - 3);
                 const themeClass = `theme-${idx % 5}`;
 
                 html += `
@@ -2472,10 +2452,6 @@
                         </div>
                         <h3>${escapeHtml(unit.title)}</h3>
                         <p class="unit-desc">${escapeHtml(unit.desc)}</p>
-                        <div class="topic-preview-chips">
-                            ${previewTopics || '<span class="mini-chip">No topics yet</span>'}
-                            ${moreCount > 0 ? `<span class="mini-chip">+${moreCount} more</span>` : ''}
-                        </div>
                         <div class="progress-bar-bg">
                             <div class="progress-bar-fill" style="width: ${uProg}%"></div>
                         </div>
@@ -3060,7 +3036,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             baseHtmlTemplate = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
             const savedTheme = localStorage.getItem('aoa_theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            if (savedTheme === 'dark') {
                 document.body.classList.add('dark-mode');
             }
             applyCourseMeta();
