@@ -1457,7 +1457,7 @@
         "badge": "MSc Applied Math • Sem IV",
         "department": "Department of Applied Mathematics",
         "semester": "MSc Semester 4 • Course Portal",
-        "lastUpdated": "18 Dec 2026",
+        "lastUpdated": "Ready for Sem IV",
         "adminPassword": "admin"
     },
     "officialProgress": [
@@ -1475,8 +1475,8 @@
                 {
                     "id": "u1-1",
                     "name": "Introduction to Algorithms",
-                    "notesUrl": "https://msc-am.github.io/aoa-sem4-portal/notes/1.1.-introduction-to-algorithms.pdf",
-                    "downloadUrl": "https://raw.githubusercontent.com/MSc-AM/aoa-sem4-portal/main/notes/1.1.-introduction-to-algorithms.pdf"
+                    "notesUrl": "https://drive.google.com/file/d/1BgdiGmuKYjpsB1eycfVkrgPU0waN_6ST/view?usp=drive_link",
+                    "downloadUrl": ""
                 },
                 {
                     "id": "u1-2",
@@ -2192,6 +2192,11 @@
                     viewUrl = raw;
                     autoDownloadUrl = `https://docs.google.com/${kind}/d/${docId}/export?format=pdf`;
                     isDirectFile = false;
+                } else if (/\.pdf(\?.*|#.*)?$/i.test(raw) || raw.includes('raw.githubusercontent.com')) {
+                    // Use Google Docs Viewer so smartphones display the PDF inline instead of auto-downloading
+                    viewUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(raw)}`;
+                    autoDownloadUrl = raw;
+                    isDirectFile = true;
                 }
             }
 
@@ -3721,7 +3726,6 @@
             renderDashboard();
         });
     </script>
-
 
 
 </body></html>
